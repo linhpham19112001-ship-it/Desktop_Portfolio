@@ -1093,5 +1093,6 @@ html.has-custom-cursor .work .work__tile.is-zoomed *{
 .work__stack img{ position: relative; }
 .work__stack img + img{ margin-top: calc(-100% * 64 / 2400); z-index: 0; }
 .work__stack img:not(:last-child){ z-index: 1; }
+.work__stack--plain img + img{ margin-top: 0; }
 .work[data-layout="landing"] .work__stack img{ animation: none !important; transform: none; }
 @media (prefers-reduced-motion: reduce){ .work__stack{ animation: none !important; } }

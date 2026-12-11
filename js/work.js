@@ -646,7 +646,10 @@ const WORK = [
         meta:  [ { label: 'Role', value: 'Visual designer' }, { label: 'Type', value: 'Social campaign' } ],
         tools: ['figma', 'photoshop'],
         desc:  'Demo description — two short sentences about what the brief was and what you made. Replace with the real story of this project.' },
-      { name: 'Fre is 3+', slug: 'fre-is-3', shots: 1, file: DEMO_LANDING[1],
+      { name: 'Fre is 3+', slug: 'fre-is-3', shots: 1, file: 'assets/work/visual/fre-is-3/1.webp',
+        // Header, animated scene, two tees, animated toast: stacked as they are (no shared rows).
+        parts: ['assets/work/visual/fre-is-3/1.webp', 'assets/work/visual/fre-is-3/2.webp', 'assets/work/visual/fre-is-3/3.webp', 'assets/work/visual/fre-is-3/4.webp', 'assets/work/visual/fre-is-3/5.webp'],
+        plain: true,
         time:  { from: '2024-02', to: '2024-05' },
         meta:  [ { label: 'Role', value: 'Visual designer' }, { label: 'Type', value: 'Product visuals' } ],
         tools: ['photoshop', 'illustrator'],
@@ -1306,8 +1309,10 @@ const TOOL_ICONS = {
         mount.appendChild(more);
         imgs.push(more);
       }
+      // `plain`: unrelated pieces stacked as they are (no shared rows, nothing to clip).
+      if (current.projects[project].plain) mount.classList.add('work__stack--plain');
       // Hide the extra rows below the cut on every part but the last.
-      imgs.slice(0, -1).forEach(el => el.addEventListener('load', () => {
+      else imgs.slice(0, -1).forEach(el => el.addEventListener('load', () => {
         el.style.clipPath = `inset(0 0 ${(PART_PAD / el.naturalHeight * 100).toFixed(4)}% 0)`;
       }));
     }
