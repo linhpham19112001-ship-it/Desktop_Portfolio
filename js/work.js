@@ -1066,6 +1066,8 @@ const TOOL_ICONS = {
     }
 
     const linkList = p.links || (p.link ? [{ url: p.link }] : []);
+    const linkRow = document.createElement('div');
+    linkRow.className = 'work__infoLinks';
     linkList.forEach(l => {
       const a = document.createElement('a');
       a.className = 'work__infoLink';
@@ -1074,8 +1076,9 @@ const TOOL_ICONS = {
       a.rel = 'noopener noreferrer';
       if (l.label){ a.classList.add('work__infoLink--btn'); a.textContent = l.label + ' ↗'; }
       else a.textContent = 'Visit ' + l.url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '') + ' ↗';
-      inner.appendChild(a);
+      linkRow.appendChild(a);
     });
+    if (linkList.length) inner.appendChild(linkRow);
 
     // Nothing written yet (no dates, no desc): no empty box under the name.
     if (!inner.children.length){
