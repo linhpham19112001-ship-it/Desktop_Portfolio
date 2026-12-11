@@ -655,7 +655,8 @@ const WORK = [
         time:  { from: '2023-01', to: '2026-12' },
         meta:  [ { label: 'Role', value: 'Infographic & visual designer (contributor)' }, { label: 'Type', value: 'Infographic' } ],
         tools: ['illustrator', 'photoshop'],
-        link:  'https://vnexpress.net/tinh-nang-vu-khi-then-chot-tung-giup-ukraine-doi-pho-uav-nga-4897586.html', linkLabel: 'View on VnExpress',
+        links: [ { label: 'View on VnExpress', url: 'https://vnexpress.net/tinh-nang-vu-khi-then-chot-tung-giup-ukraine-doi-pho-uav-nga-4897586.html' },
+                 { label: 'View in Figma', url: 'https://www.figma.com/proto/1ahOeCTgmp4tW4bVSNajZn/Infographic-VNExpress?node-id=1-2&p=f&t=7id2fxAHaa5v90tu-0&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1' } ],
         desc:  'Infographic articles for VnExpress, one of Vietnam\u2019s leading online newspapers. Statistical content turned into concise, readable layouts that keep editorial accuracy and a clear visual hierarchy.' },
       { name: 'Gốm và mình', slug: 'gom-va-minh', shots: 1, file: 'assets/work/visual/gom-va-minh/1.jpg',
         time:  { from: '2024-06', to: '2024-08' },
@@ -1064,16 +1065,17 @@ const TOOL_ICONS = {
       inner.appendChild(d);
     }
 
-    if (p.link){
+    const linkList = p.links || (p.link ? [{ url: p.link }] : []);
+    linkList.forEach(l => {
       const a = document.createElement('a');
       a.className = 'work__infoLink';
-      a.href = p.link;
+      a.href = l.url;
       a.target = '_blank';
       a.rel = 'noopener noreferrer';
-      if (p.linkLabel){ a.classList.add('work__infoLink--btn'); a.textContent = p.linkLabel + ' ↗'; }
-      else a.textContent = 'Visit ' + p.link.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '') + ' ↗';
+      if (l.label){ a.classList.add('work__infoLink--btn'); a.textContent = l.label + ' ↗'; }
+      else a.textContent = 'Visit ' + l.url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '') + ' ↗';
       inner.appendChild(a);
-    }
+    });
 
     // Nothing written yet (no dates, no desc): no empty box under the name.
     if (!inner.children.length){
