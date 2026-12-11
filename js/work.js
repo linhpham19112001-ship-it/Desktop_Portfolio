@@ -655,7 +655,7 @@ const WORK = [
         time:  { from: '2023-01', to: '2026-12' },
         meta:  [ { label: 'Role', value: 'Infographic & visual designer (contributor)' }, { label: 'Type', value: 'Infographic' } ],
         tools: ['illustrator', 'photoshop'],
-        link:  'https://vnexpress.net/tinh-nang-vu-khi-then-chot-tung-giup-ukraine-doi-pho-uav-nga-4897586.html',
+        link:  'https://vnexpress.net/tinh-nang-vu-khi-then-chot-tung-giup-ukraine-doi-pho-uav-nga-4897586.html', linkLabel: 'View on VnExpress',
         desc:  'Infographic articles for VnExpress, one of Vietnam\u2019s leading online newspapers. Statistical content turned into concise, readable layouts that keep editorial accuracy and a clear visual hierarchy.' },
       { name: 'Gốm và mình', slug: 'gom-va-minh', shots: 1, file: 'assets/work/visual/gom-va-minh/1.jpg',
         time:  { from: '2024-06', to: '2024-08' },
@@ -1070,7 +1070,8 @@ const TOOL_ICONS = {
       a.href = p.link;
       a.target = '_blank';
       a.rel = 'noopener noreferrer';
-      a.textContent = 'Visit ' + p.link.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '') + ' ↗';
+      if (p.linkLabel){ a.classList.add('work__infoLink--btn'); a.textContent = p.linkLabel + ' ↗'; }
+      else a.textContent = 'Visit ' + p.link.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '') + ' ↗';
       inner.appendChild(a);
     }
 

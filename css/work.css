@@ -980,6 +980,14 @@ html.has-custom-cursor .work .work__tile.is-zoomed *{
   padding-bottom: .2em;
 }
 .work__infoLink:hover{ border-bottom-color: var(--accent); }
+/* Button variant (long URLs): a label instead of the address. */
+.work__infoLink--btn{
+  padding: .65em 1.1em;
+  border: 1px solid rgba(255, 194, 75, .5);
+  border-radius: 999px;
+  transition: background .2s, color .2s, border-color .2s;
+}
+.work__infoLink--btn:hover{ background: var(--accent); color: #1a1408; border-color: var(--accent); }
 
 /* ---- landing image loading bar (js/work.js loadWithProgress) ----
    Centred in the visible pane (the tile is held at one pane tall while
