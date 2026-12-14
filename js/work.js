@@ -698,18 +698,67 @@ const WORK = [
     title: 'Motion Graphic & 3D',
     blurb: 'Where the static layouts learn to move.',
     projects: [
-      { name: 'FSA Light finding light', slug: 'fsa-series-hoat-hinh', shots: 12, desc: '' },
-      { name: 'Parro.mood19',            slug: 'parro-mood',           shots: 12, desc: '' },
-      { name: '2D Motion',               slug: '2d-freelance-motion',  shots: 12, desc: '' },
-      { name: '3D animation',            slug: '3d-animation',         shots: 12, desc: '' },
-      { name: '3D Modeling',             slug: '3d-modeling',          shots: 12,
+      // `media`: see buildReel. Clips from the old portfolio (nhatlinh19.framer.website),
+      // sorted into these projects; anything without a known client sits in 2D Motion.
+      { name: 'FSA Light finding light', slug: 'fsa-series-hoat-hinh',
+        meta:  [ { label: 'Client', value: 'First Support Australia' }, { label: 'Type', value: 'Animated social series' } ],
+        desc:  'An animated social series for First Support Australia, an NDIS disability support provider.',
+        media: [ { ig: 'https://www.instagram.com/p/DS13IQiDTfg/' } ] },
+      { name: 'Parro.mood19', slug: 'parro-mood',
+        media: [ { video: 'assets/work/motion/parro-mood/name-tag.mp4', ratio: '4732/1200' },
+                 { video: 'assets/work/motion/parro-mood/patalk.mp4', ratio: '1200/400' },
+                 { video: 'assets/work/motion/parro-mood/reel-wdd.mp4', ratio: '1536/1920' } ] },
+      { name: '2D Motion', slug: '2d-freelance-motion',
+        time:  { from: '2020-01', to: '2023-12' },
+        meta:  [ { label: 'Role', value: 'Motion designer & illustrator' }, { label: 'Type', value: 'Academic, personal & freelance' } ],
+        tools: ['aftereffects', 'illustrator'],
+        desc:  'Motion pieces about storytelling, timing and rhythm: promotional videos, explainers and personal experiments, in clean compositions and bright colour.',
+        media: [ { img: 'assets/work/motion/2d-freelance-motion/cassette.webp', ratio: '16/9' },
+                 { video: 'assets/work/motion/2d-freelance-motion/battery-1.mp4', ratio: '1080/1620' },
+                 { video: 'assets/work/motion/2d-freelance-motion/battery-2.mp4', ratio: '1080/1920' },
+                 { video: 'assets/work/motion/2d-freelance-motion/battery-3.mp4', ratio: '1080/1920' },
+                 { video: 'assets/work/motion/2d-freelance-motion/battery-4.mp4', ratio: '1080/1920' },
+                 { video: 'assets/work/motion/2d-freelance-motion/beverly.mp4', ratio: '1100/1800' },
+                 { video: 'assets/work/motion/2d-freelance-motion/hoan-2.mp4', ratio: '1200/1500' },
+                 { video: 'assets/work/motion/2d-freelance-motion/red-intro.mp4', ratio: '1/1' },
+                 { yt: 'TjqulD8ic28', title: 'IRC Festival 2024' } ] },
+      { name: '3D animation', slug: '3d-animation',
+        time:  { from: '2020-01', to: '2023-12' },
+        meta:  [ { label: 'Role', value: '3D artist & animator' }, { label: 'Type', value: 'Academic & personal' } ],
+        tools: ['blender'],
+        desc:  'Modelling, texturing, lighting, animation and rendering end to end, with realistic light, balanced composition and expressive movement.',
+        media: [ { yt: 'DSMkJYqIRlY', title: '3D Animation Portfolio', wide: true },
+                 { img: 'assets/work/motion/3d-animation/character.webp', ratio: '1600/838', wide: true } ] },
+      { name: '3D Modeling', slug: '3d-modeling',
         meta: [
           { label: 'Year',   value: '2023 – 2024' },
           { label: 'Type',   value: '3D modeling' },
           { label: 'Output', value: 'Product & prop assets' }
         ],
         tools: ['blender'],
-        desc: 'Product and prop modelling, mostly for angles no photographer was going to get. Built to be lit rather than to be rendered pretty, so the same asset still holds up when it comes back six months later.' }
+        desc: 'Product and prop modelling, mostly for angles no photographer was going to get. Built to be lit rather than to be rendered pretty, so the same asset still holds up when it comes back six months later.',
+        media: [ { img: 'assets/work/motion/3d-modeling/01.webp', ratio: '16/9' },
+                 { img: 'assets/work/motion/3d-modeling/02.webp', ratio: '16/9' },
+                 { img: 'assets/work/motion/3d-modeling/03.webp', ratio: '16/9' },
+                 { img: 'assets/work/motion/3d-modeling/04.webp', ratio: '16/9' },
+                 { img: 'assets/work/motion/3d-modeling/05.webp', ratio: '16/9' },
+                 { img: 'assets/work/motion/3d-modeling/06.webp', ratio: '16/9' },
+                 { img: 'assets/work/motion/3d-modeling/07.webp', ratio: '16/9' },
+                 { img: 'assets/work/motion/3d-modeling/08.webp', ratio: '16/9' },
+                 { img: 'assets/work/motion/3d-modeling/09.webp', ratio: '16/9' },
+                 { img: 'assets/work/motion/3d-modeling/10.webp', ratio: '9/9' },
+                 { img: 'assets/work/motion/3d-modeling/11.webp', ratio: '16/9' },
+                 { img: 'assets/work/motion/3d-modeling/12.webp', ratio: '16/9' },
+                 { img: 'assets/work/motion/3d-modeling/13.webp', ratio: '16/9' },
+                 { img: 'assets/work/motion/3d-modeling/14.webp', ratio: '16/9' },
+                 { img: 'assets/work/motion/3d-modeling/15.webp', ratio: '16/9' },
+                 { img: 'assets/work/motion/3d-modeling/16.webp', ratio: '16/9' },
+                 { img: 'assets/work/motion/3d-modeling/17.webp', ratio: '16/9' },
+                 { img: 'assets/work/motion/3d-modeling/18.webp', ratio: '16/9' },
+                 { img: 'assets/work/motion/3d-modeling/19.webp', ratio: '16/9' },
+                 { img: 'assets/work/motion/3d-modeling/20.webp', ratio: '16/9' },
+                 { img: 'assets/work/motion/3d-modeling/21.webp', ratio: '16/9' },
+                 { img: 'assets/work/motion/3d-modeling/22.webp', ratio: '16/9' } ] }
     ]
   },
   {
@@ -1161,7 +1210,7 @@ const TOOL_ICONS = {
     // `shots` is optional: a project written up before its artwork exists
     // simply has none. Normalising to 0 here keeps every caller — the grid,
     // the lightbox, the arrow-key walk — from having to know that.
-    return { label: p.name, count: p.shots || 0 };
+    return { label: p.name, count: p.media ? p.media.length : (p.shots || 0) };
   }
 
   function shotPath(n){
@@ -1190,6 +1239,78 @@ const TOOL_ICONS = {
   // with dead space either side.
   const CYCLE_LEN = 6;
 
+  /* ---- motion reel ---------------------------------------------
+     `media` entries: { video, ratio } muted looping clips that only play
+     while on screen; { img, ratio } stills; { yt, title } a YouTube
+     thumbnail that opens the video; { ig } an Instagram post embed.
+     `wide: true` (or a ratio wider than 2.2) spans the whole reel. */
+  let reelObserver = null;
+  function buildReel(media){
+    if (reelObserver) reelObserver.disconnect();
+    reelObserver = ('IntersectionObserver' in window) ? new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        const v = e.target;
+        if (e.isIntersecting){ const p = v.play(); if (p && p.catch) p.catch(() => {}); }
+        else v.pause();
+      });
+    }, { threshold: 0.25 }) : null;
+    const reel = document.createElement('div');
+    reel.className = 'work__reel';
+    const ratioOf = (r) => { const [a, b] = String(r || '16/9').split('/').map(Number); return a / (b || 1); };
+    media.forEach(m => {
+      let el;
+      if (m.yt){
+        el = document.createElement('a');
+        el.className = 'work__media work__media--yt';
+        el.href = 'https://www.youtube.com/watch?v=' + m.yt;
+        el.target = '_blank';
+        el.rel = 'noopener noreferrer';
+        el.style.aspectRatio = '16 / 9';
+        const im = document.createElement('img');
+        im.loading = 'lazy';
+        im.alt = m.title || 'YouTube video';
+        im.src = 'https://i.ytimg.com/vi/' + m.yt + '/hqdefault.jpg';
+        el.appendChild(im);
+        const tag = document.createElement('span');
+        tag.className = 'work__mediaPlay';
+        tag.textContent = (m.title ? m.title + ' \u00b7 ' : '') + 'YouTube \u2197';
+        el.appendChild(tag);
+      } else if (m.ig){
+        el = document.createElement('div');
+        el.className = 'work__media work__media--ig';
+        const fr = document.createElement('iframe');
+        fr.src = m.ig.replace(/\/?$/, '/') + 'embed';
+        fr.loading = 'lazy';
+        fr.title = 'Instagram post';
+        fr.setAttribute('scrolling', 'no');
+        fr.setAttribute('allowtransparency', 'true');
+        el.appendChild(fr);
+      } else {
+        el = document.createElement('div');
+        el.className = 'work__media';
+        el.style.aspectRatio = String(m.ratio || '16/9').replace('/', ' / ');
+        if (m.video){
+          const v = document.createElement('video');
+          v.muted = true; v.loop = true; v.playsInline = true;
+          v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
+          v.preload = 'metadata';
+          v.src = m.video + '#t=0.1';
+          el.appendChild(v);
+          if (reelObserver) reelObserver.observe(v); else v.autoplay = true;
+        } else {
+          const im = document.createElement('img');
+          im.loading = 'lazy';
+          im.alt = m.alt || '';
+          im.src = m.img;
+          el.appendChild(im);
+        }
+      }
+      if (m.wide || (!m.yt && !m.ig && ratioOf(m.ratio) > 2.2)) el.classList.add('is-wide');
+      reel.appendChild(el);
+    });
+    gridEl.appendChild(reel);
+  }
+
   function fillGrid(){
     missing = new Set();
     gridEl.textContent = '';
@@ -1208,6 +1329,13 @@ const TOOL_ICONS = {
     if (current.layout === 'swarm' && window.swarmBuild){
       const p = current.projects[project];
       window.swarmBuild(gridEl, p, p.shots ? shotPath(1) : null);
+      return;
+    }
+
+    // Motion projects list their pieces as `media` (videos, stills, YouTube,
+    // Instagram): laid out as a reel that keeps every piece at its own shape.
+    if (!isFlat(current) && current.projects[project].media){
+      buildReel(current.projects[project].media);
       return;
     }
 

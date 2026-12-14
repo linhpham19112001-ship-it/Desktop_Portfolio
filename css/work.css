@@ -1096,3 +1096,42 @@ html.has-custom-cursor .work .work__tile.is-zoomed *{
 .work__stack--plain img + img{ margin-top: 0; }
 .work[data-layout="landing"] .work__stack img{ animation: none !important; transform: none; }
 @media (prefers-reduced-motion: reduce){ .work__stack{ animation: none !important; } }
+
+/* ---- motion reel (js/work.js buildReel) ----------------------------
+   Two columns that keep every clip at its own shape; very wide clips
+   (name tags, banners) run across both. Videos play only on screen. */
+.work__reel{
+  flex: 1 1 100%;
+  min-width: 0;
+  columns: 2;
+  column-gap: .8rem;
+}
+.work__media{
+  position: relative;
+  display: block;
+  width: 100%;
+  margin: 0 0 .8rem;
+  break-inside: avoid;
+  border: 1px solid var(--panel-line);
+  border-radius: .7rem;
+  overflow: hidden;
+  background: rgba(255,233,176,.04);
+}
+.work__media.is-wide{ column-span: all; }
+.work__media video,
+.work__media img{ display: block; width: 100%; height: 100%; object-fit: cover; }
+.work__media--yt{ text-decoration: none; }
+.work__media--yt img{ transition: transform .4s var(--ease), filter .3s; filter: brightness(.82); }
+.work__media--yt:hover img{ transform: scale(1.03); filter: brightness(1); }
+.work__mediaPlay{
+  position: absolute;
+  left: .7rem; bottom: .7rem;
+  padding: .5em .9em;
+  border-radius: 999px;
+  background: rgba(10, 8, 4, .72);
+  color: var(--accent);
+  font: 600 .78rem/1 var(--font);
+}
+.work__media--ig{ aspect-ratio: 4 / 5.6; background: #fff; }
+.work__media--ig iframe{ width: 100%; height: 100%; border: 0; display: block; }
+@media (max-width: 640px){ .work__reel{ columns: 1; } }
