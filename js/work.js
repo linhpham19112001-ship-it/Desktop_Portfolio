@@ -616,61 +616,71 @@ const WORK = [
         // Too tall for one WebP (16,383px): two parts, 32 extra rows each side of the cut.
         parts: ['assets/work/visual/fsel/1a.webp', 'assets/work/visual/fsel/1b.webp'],
         // DEMO values (invented) — replace with the real dates and words.
-        time:  { from: '2024-03', to: '2024-06' },
+        time:  { from: '2024', to: '2024' },
         meta:  [ { label: 'Role', value: 'Brand & visual designer' },
                  { label: 'Type', value: 'Brand identity' } ],
         tools: ['photoshop', 'illustrator'],
-        desc:  'A rice-cracker brand built around a cat mascot shaped like the cracker itself — playful enough for Gen Z, Japanese enough to feel authentic.' },
+        desc:  'Social media design for Five-Star E-Learning (FSEL), an online language-learning platform in Atlantic Education Group. One consistent visual direction to build trust, youth and engagement across its digital channels.' },
       { name: 'Koolkutela', slug: 'kkla', shots: 1, file: 'assets/work/visual/kkla/1.jpg',
-        time:  { from: '2023-01', to: '2023-04' },
+        time:  { from: '2023', to: 'present' },
         meta:  [ { label: 'Role', value: 'Visual designer' }, { label: 'Type', value: 'Campaign visuals' } ],
         tools: ['photoshop', 'illustrator'],
-        desc:  'Demo description — two short sentences about what the brief was and what you made. Replace with the real story of this project.' },
-      { name: 'QCC Mastery Agency', slug: 'qcc-mastery-agency', shots: 1, file: DEMO_LANDING[2],
-        time:  { from: '2023-05', to: '2023-07' },
+        desc:  'Koolkutela is an Australian family fashion brand: clothing, accessories and footwear for parents and kids. Key visuals, thumbnails and social posts for campaigns like Weekly Sale, Christmas and Melbourne Cup Day.' },
+      { name: 'QCC Mastery Agency', slug: 'qcc-mastery-agency', shots: 1, file: 'assets/work/visual/qcc-mastery-agency/1.jpg',
+        time:  { from: '2025-09', to: 'present' },
         meta:  [ { label: 'Role', value: 'Visual designer' }, { label: 'Type', value: 'Social campaign' } ],
         tools: ['photoshop', 'figma'],
-        desc:  'Demo description — two short sentences about what the brief was and what you made. Replace with the real story of this project.' },
-      { name: 'Menso x 8Digit', slug: 'menso', shots: 1, file: DEMO_LANDING[3],
-        time:  { from: '2023-08', to: '2023-11' },
+        desc:  'A branding and social media agency that grows personal brands, startups and SMEs. Visual identity, social content and campaign materials for the agency and its clients.' },
+      { name: 'Menso x 8Digit', slug: 'menso', shots: 1, file: 'assets/work/visual/menso/1.jpg',
+        time:  { from: '2024', to: '2024' },
         meta:  [ { label: 'Role', value: 'Visual designer' }, { label: 'Type', value: 'Key visual' } ],
         tools: ['photoshop'],
-        desc:  'Demo description — two short sentences about what the brief was and what you made. Replace with the real story of this project.' },
-      { name: 'Funwise', slug: 'funwise', shots: 1, file: DEMO_LANDING[0],
-        time:  { from: '2023-08', to: '2023-11' },
+        desc:  'Mensho Tokyo is a premium ramen brand from Tokyo with restaurants in Sydney and Melbourne. Seasonal key visuals, social posts and posters for special occasions and limited-time campaigns.' },
+      { name: 'Funwise', slug: 'funwise', shots: 1, file: 'assets/work/visual/funwise/1.jpg',
+        time:  { from: '2023', to: 'present' },
         meta:  [ { label: 'Role', value: 'Visual designer' }, { label: 'Type', value: 'Key visual' } ],
         tools: ['photoshop'],
-        desc:  'Demo description — two short sentences about what the brief was and what you made. Replace with the real story of this project.' },
+        desc:  'Fundwise Capital is a Melbourne finance brokerage that works with over 40 lenders. Social posts, infographics and campaign assets that make lending simple to read, in flat design with light 3D touches.' },
       { name: 'First Support', slug: 'first-support', shots: 1, file: 'assets/work/visual/first-support/1.jpg',
-        time:  { from: '2024-01', to: '2024-02' },
+        time:  { from: '2024', to: '2024' },
         meta:  [ { label: 'Role', value: 'Visual designer' }, { label: 'Type', value: 'Social campaign' } ],
         tools: ['figma', 'photoshop'],
-        desc:  'Demo description — two short sentences about what the brief was and what you made. Replace with the real story of this project.' },
+        desc:  'First Support Australia is an NDIS-registered disability support provider. Social and print visuals that keep a care brand warm, clear and easy to read.' },
       { name: 'Fre is 3+', slug: 'fre-is-3', shots: 1, file: 'assets/work/visual/fre-is-3/1.webp',
         // Header, animated scene, two tees, animated toast: stacked as they are (no shared rows).
         parts: ['assets/work/visual/fre-is-3/1.webp', 'assets/work/visual/fre-is-3/2.webp', 'assets/work/visual/fre-is-3/3.webp', 'assets/work/visual/fre-is-3/4.webp', 'assets/work/visual/fre-is-3/5.webp'],
         plain: true,
-        time:  { from: '2024-02', to: '2024-05' },
+        time:  { from: '2023', to: '2023' },
         meta:  [ { label: 'Role', value: 'Visual designer' }, { label: 'Type', value: 'Product visuals' } ],
         tools: ['photoshop', 'illustrator'],
-        desc:  'Demo description — two short sentences about what the brief was and what you made. Replace with the real story of this project.' },
+        desc:  'A personal project about friendship and teamwork, made for the friends who mattered most. One shared blue, simple shapes and nostalgic scenes, from the illustration and animation to the T-shirts.' },
       { name: 'Vnexpress', slug: 'vnexpress', shots: 1, file: 'assets/work/visual/vnexpress/1.jpg',
-        time:  { from: '2023-01', to: '2026-12' },
+        time:  { from: '2025-06', to: '2025-08' },
         meta:  [ { label: 'Role', value: 'Infographic & visual designer (contributor)' }, { label: 'Type', value: 'Infographic' } ],
         tools: ['illustrator', 'photoshop'],
         links: [ { label: 'View on VnExpress', url: 'https://vnexpress.net/tinh-nang-vu-khi-then-chot-tung-giup-ukraine-doi-pho-uav-nga-4897586.html' },
                  { label: 'View in Figma', url: 'https://www.figma.com/proto/1ahOeCTgmp4tW4bVSNajZn/Infographic-VNExpress?node-id=1-2&p=f&t=7id2fxAHaa5v90tu-0&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1' } ],
         desc:  'Infographic articles for VnExpress, one of Vietnam\u2019s leading online newspapers. Statistical content turned into concise, readable layouts that keep editorial accuracy and a clear visual hierarchy.' },
       { name: 'Gốm và mình', slug: 'gom-va-minh', shots: 1, file: 'assets/work/visual/gom-va-minh/1.jpg',
-        time:  { from: '2024-06', to: '2024-08' },
+        time:  { from: '2023', to: '2023' },
         meta:  [ { label: 'Role', value: 'Visual designer' }, { label: 'Type', value: 'Brand visuals' } ],
         tools: ['illustrator', 'photoshop'],
-        desc:  'Demo description — two short sentences about what the brief was and what you made. Replace with the real story of this project.' },
+        desc:  'A communication campaign honouring Vietnamese pottery. Earthy tones, soft gradients and handmade textures bring the warmth of clay to a young audience.' },
       { name: 'Cystack', slug: 'cystack', shots: 1, file: 'assets/work/visual/cystack/1.jpg',
-        time:  { from: '2024-07', to: '2024-10' },
+        time:  { from: '2022-10', to: '2022-12' },
         meta:  [ { label: 'Role', value: 'Visual designer' }, { label: 'Type', value: 'Campaign visuals' } ],
         tools: ['figma', 'illustrator'],
-        desc:  'Demo description — two short sentences about what the brief was and what you made. Replace with the real story of this project.' },
+        desc:  'Visuals for CyStack, a Vietnamese cybersecurity company, and its products WhiteHub, SafeChain and Locker. Structured layouts, geometric shapes and cool tones for precision and trust.' },
+      { name: 'StarLink English Center', slug: 'starlink', shots: 1, file: 'assets/work/visual/starlink/1.jpg',
+        time:  { from: '2021-10', to: '2022-07' },
+        meta:  [ { label: 'Role', value: 'Visual designer' }, { label: 'Type', value: 'Brand visuals' } ],
+        tools: ['illustrator', 'photoshop'],
+        desc:  'A visual system for an English centre that needed to feel young and trustworthy at once. Bright tones, clean layouts and friendly type across marketing, social and classroom posters.' },
+      { name: 'A&B Vietnam', slug: 'a-b-vietnam', shots: 1, file: 'assets/work/visual/a-b-vietnam/1.jpg',
+        time:  { from: '2023', to: '2023' },
+        meta:  [ { label: 'Role', value: 'Visual designer' }, { label: 'Type', value: 'Product visuals' } ],
+        tools: ['photoshop', 'illustrator'],
+        desc:  'Product visuals for a new beverage line from an international drinks maker. Bright tropical colour and bold type to sell freshness and stand out on the shelf.' },
       { name: 'Koichi Studio', slug: 'koichi', shots: 1, file: DEMO_LANDING[1],
         time:  { from: '2024-09', to: '2024-11' },
         meta:  [ { label: 'Role', value: 'Visual designer' }, { label: 'Type', value: 'Key visual' } ],
@@ -687,16 +697,19 @@ const WORK = [
         tools: ['figma', 'photoshop'],
         desc:  'Demo description — two short sentences about what the brief was and what you made. Replace with the real story of this project.' },
       { name: 'Lumi Sport', slug: 'lumi', shots: 1, file: 'assets/work/visual/lumi/1.jpg',
-        time:  { from: '2025-06', to: '2025-09' },
+        time:  { from: '2024', to: '2024' },
         meta:  [ { label: 'Role', value: 'Visual designer' }, { label: 'Type', value: 'Campaign visuals' } ],
         tools: ['photoshop', 'illustrator'],
-        desc:  'Demo description — two short sentences about what the brief was and what you made. Replace with the real story of this project.' }
+        desc:  'Lumi Sport is a premium pickleball club in Sydney. Key visuals for tournaments and events, social content and promo material under one energetic brand.' }
     ]
   },
   {
     key: 'motion',
     title: 'Motion Graphic & 3D',
     blurb: 'Where the static layouts learn to move.',
+    // Facts, description and link buttons open under the name in the list,
+    // as on Visual Design and Branding; the right pane is only the reel.
+    infoInList: true,
     projects: [
       // `media`: see buildReel. Clips from the old portfolio (nhatlinh19.framer.website),
       // sorted into these projects; anything without a known client sits in 2D Motion.
@@ -707,7 +720,8 @@ const WORK = [
       { name: 'Parro.mood19', slug: 'parro-mood',
         media: [ { video: 'assets/work/motion/parro-mood/name-tag.mp4', ratio: '4732/1200' },
                  { video: 'assets/work/motion/parro-mood/patalk.mp4', ratio: '1200/400' },
-                 { video: 'assets/work/motion/parro-mood/reel-wdd.mp4', ratio: '1536/1920' } ] },
+                 { video: 'assets/work/motion/parro-mood/reel-wdd.mp4', ratio: '1536/1920' } ],
+        rows: [[0], [2, 1]] },
       { name: '2D Motion', slug: '2d-freelance-motion',
         time:  { from: '2020-01', to: '2023-12' },
         meta:  [ { label: 'Role', value: 'Motion designer & illustrator' }, { label: 'Type', value: 'Academic, personal & freelance' } ],
@@ -720,15 +734,16 @@ const WORK = [
                  { video: 'assets/work/motion/2d-freelance-motion/battery-4.mp4', ratio: '1080/1920' },
                  { video: 'assets/work/motion/2d-freelance-motion/beverly.mp4', ratio: '1100/1800' },
                  { video: 'assets/work/motion/2d-freelance-motion/hoan-2.mp4', ratio: '1200/1500' },
-                 { video: 'assets/work/motion/2d-freelance-motion/red-intro.mp4', ratio: '1/1' },
-                 { yt: 'TjqulD8ic28', title: 'IRC Festival 2024' } ] },
+                 { video: 'assets/work/motion/2d-freelance-motion/red-intro.mp4', ratio: '1/1' } ],
+        // cassette + Beverly | The Battery series | SeABank (Hoàn 2%, QR)
+        rows: [[0, 5], [1, 2, 3, 4], [6, 7]],
+        links: [ { label: 'Watch on YouTube', url: 'https://www.youtube.com/watch?v=TjqulD8ic28' } ] },
       { name: '3D animation', slug: '3d-animation',
         time:  { from: '2020-01', to: '2023-12' },
         meta:  [ { label: 'Role', value: '3D artist & animator' }, { label: 'Type', value: 'Academic & personal' } ],
         tools: ['blender'],
         desc:  'Modelling, texturing, lighting, animation and rendering end to end, with realistic light, balanced composition and expressive movement.',
-        media: [ { yt: 'DSMkJYqIRlY', title: '3D Animation Portfolio', wide: true },
-                 { img: 'assets/work/motion/3d-animation/character.webp', ratio: '1600/838', wide: true } ] },
+        links: [ { label: 'Watch on YouTube', url: 'https://www.youtube.com/watch?v=DSMkJYqIRlY' } ] },
       { name: '3D Modeling', slug: '3d-modeling',
         meta: [
           { label: 'Year',   value: '2023 – 2024' },
@@ -765,22 +780,32 @@ const WORK = [
     key: 'posm',
     title: 'POSM & Event',
     blurb: 'Things that get printed, built, and stood next to.',
+    // Same presentation as Visual Design: one tall composite per project,
+    // facts and links under the name in the list. From the old portfolio.
+    layout: 'landing',
+    bare: true,
     projects: [
-      { name: 'FSEL Launching event', slug: 'fsel-launching',    shots: 12, desc: '' },
-      { name: 'LITE Megazine',        slug: 'lite-megazine',     shots: 12, desc: '' },
-      { name: 'FSA Booklet',          slug: 'fsa-booklet',       shots: 12, desc: '' },
-      { name: 'Apogee profile',       slug: 'apogee-profile',    shots: 12, desc: '' },
-      { name: 'Chuyện cũ Hà Nội',     slug: 'chuyen-cu-ha-noi',  shots: 12,
-        meta: [
-          { label: 'Year',   value: '2023' },
-          { label: 'Format', value: 'Printed book' },
-          { label: 'Type',   value: 'Editorial design' }
-        ],
-        // No InDesign icon in assets/desktop/ (the mini desktop's icon set
-        // doesn't have one) — Illustrator + Photoshop stand in as the
-        // closest match rather than adding a new icon file for one project.
-        tools: ['illustrator', 'photoshop'],
-        desc: 'A book of old Hanoi stories, printed. Everything on the page had to feel handled — the paper stock, the slightly-off registration, type set the way a state press in the sixties would have had to set it.' }
+      { name: 'FSEL Launching event', slug: 'fsel-launching', shots: 1, file: 'assets/work/posm/fsel-launching/1.jpg',
+        time:  { from: '2024', to: '2024' },
+        desc:  'The launch of FSEL’s online language-learning platform. One key visual carried across stage backdrops, print, standees, vouchers, digital banners and motion.' },
+      { name: 'Hanoi x FSEL', slug: 'hanoi-x-fsel', shots: 1, file: 'assets/work/posm/hanoi-x-fsel/1.jpg',
+        time:  { from: '2024', to: '2024' },
+        desc:  'The key visual for an event between Hanoi’s Department of Education and FSEL: Hanoi landmarks redrawn in flat style, in FSEL’s blue.' },
+      { name: 'LITE Megazine', slug: 'lite-megazine', shots: 1, file: 'assets/work/posm/lite-megazine/1.jpg',
+        time:  { from: '2022', to: '2022' },
+        links: [ { label: 'Read the flipbook', url: 'https://online.fliphtml5.com/elsbm/joqe/' } ],
+        desc:  'A magazine on breakthrough technology in education, renewable energy and space. Visual direction, editorial layout and guidelines for print and digital.' },
+      { name: 'FSA Booklet', slug: 'fsa-booklet', shots: 1, file: 'assets/work/posm/fsa-booklet/1.jpg',
+        time:  { from: '2024', to: '2024' },
+        links: [ { label: 'Read the flipbook', url: 'https://online.fliphtml5.com/woskr/eprl/#p=1' } ],
+        desc:  'A client guide to First Support Australia’s services, redesigned to follow the brand guidelines with a clearer structure, type and hierarchy.' },
+      // No artwork yet: `bare` keeps it out of the list until a file lands.
+      { name: 'Apogee profile', slug: 'apogee-profile', desc: '' },
+      { name: 'Chuyện cũ Hà Nội', slug: 'chuyen-cu-ha-noi', shots: 1, file: 'assets/work/posm/chuyen-cu-ha-noi/1.jpg',
+        parts: ['assets/work/posm/chuyen-cu-ha-noi/1.jpg', 'assets/work/posm/chuyen-cu-ha-noi/2.jpg', 'assets/work/posm/chuyen-cu-ha-noi/3.jpg'],
+        plain: true,
+        time:  { from: '2023', to: '2023' },
+        desc:  'The Old Stories of Hanoi, an e-magazine about little-known corners of the city, past and present. Warm tones, classic type and gentle textures for a nostalgic read.' }
     ]
   },
   {
@@ -789,7 +814,65 @@ const WORK = [
     key: 'freelancer',
     title: 'Freelancer 2020 — 2026',
     blurb: 'Six years of work taken on outside the studio — no folders, just the pile.',
-    shots: 24
+    // Every piece from HTK Freelance on the old portfolio (the phone mockup
+    // that opened that page is not real work, so it is out). An intro card
+    // (the cup logo from the old site + “Freelancer”)
+    // sits beside the Tô Đỏ banner, then one theme per row: real estate |
+    // football | VNPT | finance | Milife & home | products | culture |
+    // 109 Perception | EMSO | banners | the team on the road.
+    media: [ { ratio: '115/100', text: { bg: 'assets/work/freelancer/intro-bg.jpg', logo: 'assets/desktop/logo-cup-light.svg', title: 'Freelancer',
+              desc: 'Work taken on outside the full-time roles, often with a small team of content and media people: campaigns for real estate, banking, telecom, retail and sport, kept clear and true to each brand, online and offline.' } },
+            { img: 'assets/work/freelancer/02.webp', ratio: '1600/900' },
+            { img: 'assets/work/freelancer/03.webp', ratio: '1131/1600' },
+            { img: 'assets/work/freelancer/18.webp', ratio: '1200/1200' },
+            { img: 'assets/work/freelancer/06.webp', ratio: '745/1119' },
+            { img: 'assets/work/freelancer/20.webp', ratio: '1200/1200' },
+            { img: 'assets/work/freelancer/07.webp', ratio: '1131/1600' },
+            { img: 'assets/work/freelancer/11.webp', ratio: '1131/1600' },
+            { img: 'assets/work/freelancer/10.webp', ratio: '1131/1600' },
+            { img: 'assets/work/freelancer/05.webp', ratio: '1131/1600' },
+            { img: 'assets/work/freelancer/28.webp', ratio: '1600/1600' },
+            { img: 'assets/work/freelancer/26.webp', ratio: '1600/1600' },
+            { img: 'assets/work/freelancer/17.webp', ratio: '1600/1600' },
+            { img: 'assets/work/freelancer/25.webp', ratio: '1600/1600' },
+            { img: 'assets/work/freelancer/29.webp', ratio: '1600/1600' },
+            { img: 'assets/work/freelancer/27.webp', ratio: '1200/1200' },
+            { img: 'assets/work/freelancer/46.webp', ratio: '1600/1066' },
+            { img: 'assets/work/freelancer/47.webp', ratio: '900/900' },
+            { img: 'assets/work/freelancer/48.webp', ratio: '900/900' },
+            { img: 'assets/work/freelancer/49.webp', ratio: '900/900' },
+            { img: 'assets/work/freelancer/19.webp', ratio: '1200/1200' },
+            { img: 'assets/work/freelancer/30.webp', ratio: '1600/837' },
+            { img: 'assets/work/freelancer/22.webp', ratio: '1600/1600' },
+            { img: 'assets/work/freelancer/23.webp', ratio: '1600/1600' },
+            { img: 'assets/work/freelancer/24.webp', ratio: '1600/1600' },
+            { img: 'assets/work/freelancer/15.webp', ratio: '1200/1200' },
+            { img: 'assets/work/freelancer/21.webp', ratio: '1200/1200' },
+            { img: 'assets/work/freelancer/16.webp', ratio: '1200/1200' },
+            { img: 'assets/work/freelancer/04.webp', ratio: '1200/1200' },
+            { img: 'assets/work/freelancer/14.webp', ratio: '611/605' },
+            { img: 'assets/work/freelancer/09.webp', ratio: '1200/1500' },
+            { img: 'assets/work/freelancer/12.webp', ratio: '1132/1600' },
+            { img: 'assets/work/freelancer/13.webp', ratio: '1132/1600' },
+            { img: 'assets/work/freelancer/32.webp', ratio: '1600/900' },
+            { img: 'assets/work/freelancer/08.webp', ratio: '1067/1600' },
+            { img: 'assets/work/freelancer/31.webp', ratio: '1600/1067' },
+            { img: 'assets/work/freelancer/36.webp', ratio: '900/900' },
+            { img: 'assets/work/freelancer/37.webp', ratio: '900/900' },
+            { img: 'assets/work/freelancer/38.webp', ratio: '900/900' },
+            { img: 'assets/work/freelancer/39.webp', ratio: '1600/592' },
+            { img: 'assets/work/freelancer/50.webp', ratio: '1600/592' },
+            { img: 'assets/work/freelancer/51.webp', ratio: '1600/609' },
+            { img: 'assets/work/freelancer/34.webp', ratio: '1600/800' },
+            { img: 'assets/work/freelancer/35.webp', ratio: '1600/800' },
+            { img: 'assets/work/freelancer/33.webp', ratio: '673/406' },
+            { img: 'assets/work/freelancer/40.webp', ratio: '1600/1066' },
+            { img: 'assets/work/freelancer/41.webp', ratio: '1600/1200' },
+            { img: 'assets/work/freelancer/42.webp', ratio: '1600/1066' },
+            { img: 'assets/work/freelancer/43.webp', ratio: '1600/1200' },
+            { img: 'assets/work/freelancer/44.webp', ratio: '1200/1600' },
+            { img: 'assets/work/freelancer/45.webp', ratio: '1200/1600' } ],
+    rows: [[0, 1], [2, 3, 4, 5], [6, 7, 8, 9], [10, 11, 12], [13, 14, 15], [16, 17, 18, 19], [20, 21], [22, 23, 24], [25, 26, 27], [28, 29, 30], [31, 32, 33], [34, 35], [36, 37, 38], [39], [40], [41], [42, 43], [44, 45, 46], [47, 48, 49, 50]]
   },
   {
     key: 'ai',
@@ -908,7 +991,7 @@ const TOOL_ICONS = {
     blurbEl.textContent = cat.blurb || '';
 
     if (flat){
-      countEl.textContent = cat.shots + (cat.shots === 1 ? ' photo' : ' photos');
+      { const n = cat.media ? cat.media.filter(m => !m.text).length : (cat.shots || 0); countEl.textContent = n + (n === 1 ? ' photo' : ' photos'); }
       listEl.textContent = '';
       showFlat();
     } else {
@@ -1081,6 +1164,7 @@ const TOOL_ICONS = {
      css/work.css. Other layouts never call past the first line. */
   const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   function fmtMonth(ym){
+    if (ym === 'present') return 'Present';
     const [y, m] = String(ym).split('-').map(Number);
     return m ? `${MONTHS[m - 1]} ${y}` : String(y);
   }
@@ -1205,7 +1289,7 @@ const TOOL_ICONS = {
   // structured category, or the category itself when it is flat. Every
   // other function reads through this instead of branching on its own.
   function activeSet(){
-    if (isFlat(current)) return { label: current.title, count: current.shots || 0 };
+    if (isFlat(current)) return { label: current.title, count: current.media ? current.media.filter(m => !m.text).length : (current.shots || 0) };
     const p = current.projects[project];
     // `shots` is optional: a project written up before its artwork exists
     // simply has none. Normalising to 0 here keeps every caller — the grid,
@@ -1243,9 +1327,12 @@ const TOOL_ICONS = {
      `media` entries: { video, ratio } muted looping clips that only play
      while on screen; { img, ratio } stills; { yt, title } a YouTube
      thumbnail that opens the video; { ig } an Instagram post embed.
-     `wide: true` (or a ratio wider than 2.2) spans the whole reel. */
+     Laid out in justified rows: every piece in a row shares one height and
+     the row fills the pane, so nothing is oversized and nothing leaves a hole.
+     `rows` (index lists) groups pieces by hand; without it rows are packed
+     automatically. */
   let reelObserver = null;
-  function buildReel(media){
+  function buildReel(media, rows){
     if (reelObserver) reelObserver.disconnect();
     reelObserver = ('IntersectionObserver' in window) ? new IntersectionObserver(entries => {
       entries.forEach(e => {
@@ -1256,16 +1343,30 @@ const TOOL_ICONS = {
     }, { threshold: 0.25 }) : null;
     const reel = document.createElement('div');
     reel.className = 'work__reel';
+    const els = [], ratios = [];
     const ratioOf = (r) => { const [a, b] = String(r || '16/9').split('/').map(Number); return a / (b || 1); };
     media.forEach(m => {
       let el;
-      if (m.yt){
+      if (m.text){
+        // An intro card: words instead of a picture, same tile shape as the rest.
+        el = document.createElement('div');
+        el.className = 'work__media work__media--text';
+        const t = m.text;
+        el.innerHTML = (t.logo ? '<img class="work__mediaLogo" alt="">' : '') + (t.kicker ? '<p class="work__mediaKicker"></p>' : '') + '<h3 class="work__mediaTitle"></h3>' +
+          (t.facts ? '<ul class="work__mediaFacts"></ul>' : '') + (t.desc ? '<p class="work__mediaDesc"></p>' : '');
+        if (t.kicker) el.querySelector('.work__mediaKicker').textContent = t.kicker;
+        if (t.logo) el.querySelector('.work__mediaLogo').src = t.logo;
+        // A photo behind the words, darkened in css (.work__media--text.has-bg).
+        if (t.bg){ el.classList.add('has-bg'); el.style.backgroundImage = `linear-gradient(to right, rgba(10,10,8,.7) 0%, rgba(10,10,8,0) 35%), linear-gradient(to top, rgba(10,10,8,.95) 0%, rgba(10,10,8,.84) 45%, rgba(10,10,8,.66) 100%), url("${t.bg}")`; }
+        el.querySelector('.work__mediaTitle').textContent = t.title || '';
+        if (t.facts) t.facts.forEach(f => { const li = document.createElement('li'); li.textContent = f; el.querySelector('.work__mediaFacts').appendChild(li); });
+        if (t.desc) el.querySelector('.work__mediaDesc').textContent = t.desc;
+      } else if (m.yt){
         el = document.createElement('a');
         el.className = 'work__media work__media--yt';
         el.href = 'https://www.youtube.com/watch?v=' + m.yt;
         el.target = '_blank';
         el.rel = 'noopener noreferrer';
-        el.style.aspectRatio = '16 / 9';
         const im = document.createElement('img');
         im.loading = 'lazy';
         im.alt = m.title || 'YouTube video';
@@ -1305,8 +1406,34 @@ const TOOL_ICONS = {
           el.appendChild(im);
         }
       }
-      if (m.wide || (!m.yt && !m.ig && ratioOf(m.ratio) > 2.2)) el.classList.add('is-wide');
-      reel.appendChild(el);
+      els.push(el);
+      // `view` shows a piece at another ratio (cropped from the centre), e.g. a
+      // header banner kept low so the rows under it show on first sight.
+      ratios.push(m.ig ? 4 / 5.6 : m.yt ? 16 / 9 : ratioOf(m.view || m.ratio));
+    });
+    // Group into rows: by hand (`rows`) or packed to about 2.4 : 1 each.
+    let groups = rows;
+    if (!groups){
+      groups = []; let cur = [], sum = 0;
+      ratios.forEach((r, i) => {
+        cur.push(i); sum += r;
+        if (sum >= 2.4){ groups.push(cur); cur = []; sum = 0; }
+      });
+      if (cur.length) groups.push(cur);
+    }
+    groups.forEach(g => {
+      const row = document.createElement('div');
+      row.className = 'work__reelRow';
+      const sum = g.reduce((a, i) => a + ratios[i], 0);
+      // A lone tall piece would fill the width and tower: cap the row.
+      if (sum < 1.4) row.style.maxWidth = (sum / 1.4 * 100).toFixed(2) + '%';
+      g.forEach(i => {
+        const el = els[i];
+        el.style.flex = `${ratios[i]} 1 0`;
+        el.style.aspectRatio = String(ratios[i]);
+        row.appendChild(el);
+      });
+      reel.appendChild(row);
     });
     gridEl.appendChild(reel);
   }
@@ -1334,8 +1461,12 @@ const TOOL_ICONS = {
 
     // Motion projects list their pieces as `media` (videos, stills, YouTube,
     // Instagram): laid out as a reel that keeps every piece at its own shape.
-    if (!isFlat(current) && current.projects[project].media){
-      buildReel(current.projects[project].media);
+    // A flat shelf (Freelancer) can carry `media` + `rows` too.
+    gridEl.classList.remove('work__grid--reel');
+    const reelOwner = isFlat(current) ? current : current.projects[project];
+    if (reelOwner && reelOwner.media){
+      gridEl.classList.add('work__grid--reel');
+      buildReel(reelOwner.media, reelOwner.rows);
       return;
     }
 

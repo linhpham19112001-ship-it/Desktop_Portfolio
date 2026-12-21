@@ -770,6 +770,105 @@ kbd{
   border: 1px solid rgba(255,233,176,.14);
 }
 
+/* Rich panel content (Profile / Experience): scrolls inside the panel. */
+.panel__body{
+  max-height: min(46vh, 30rem);
+  overflow: auto;
+  margin: 0 -.4rem 1.1rem 0;
+  padding-right: .4rem;
+  font-size: .88rem;
+  line-height: 1.55;
+  color: var(--ink-dim);
+  scrollbar-width: thin;
+}
+.panel__body[hidden]{ display: none; }
+.panel__body p{ margin: 0 0 .7rem; }
+.panel__body h5{
+  margin: 1rem 0 .45rem;
+  font-size: .7rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--accent);
+}
+.panel__body .chips{ display: flex; flex-wrap: wrap; gap: .35rem; margin: 0; padding: 0; list-style: none; }
+.panel__body .chips li{
+  padding: .3em .75em; border-radius: 999px; font-size: .76rem;
+  border: 1px solid var(--panel-line); color: var(--ink);
+}
+.panel__body .facts{ display: grid; grid-template-columns: max-content 1fr; gap: .35rem .9rem; margin: 0; }
+.panel__body .facts dt{ color: var(--accent); font-variant-numeric: tabular-nums; }
+.panel__body .facts dd{ margin: 0; color: var(--ink); }
+.panel__body i{ font-style: normal; color: var(--ink-dim); }
+.xp{ position: relative; list-style: none; margin: 0; padding: 0 0 0 1.1rem; }
+/* The rail and the dots share one x: rail centre 3.5px, dot 0–7px. */
+.xp::before{ content: ''; position: absolute; left: 3px; top: 1rem; bottom: 1rem; width: 1px; background: var(--panel-line); }
+.xp li{ position: relative; padding: .45rem .6rem .5rem; margin: 0 0 .35rem; border-radius: .6rem; cursor: default; outline: none; transition: background .2s; }
+.xp li:hover, .xp li:focus-visible, .xp li.is-on{ background: rgba(255,233,176,.07); }
+.xp li.is-on b{ color: var(--accent-soft); }
+.xp li::before{
+  content: ''; position: absolute; left: -1.1rem; top: .95em;
+  width: 7px; height: 7px; border-radius: 50%; background: var(--accent);
+}
+.xp__when{ display: block; font-size: .72rem; letter-spacing: .04em; color: var(--accent); }
+.xp b{ display: block; color: var(--ink); font-weight: 600; }
+.xp i{ display: block; font-style: normal; }
+.xp p{ margin: .25rem 0 0; }
+
+/* Experience preview: a large card filling the room left of the panel.
+   The company's work covers it; name, field and one line sit at the foot. */
+.xpPreview{
+  --panel-w: min(500px, calc(100vw - 2rem));
+  --panel-gap: clamp(.9rem, 2.4vw, 2.2rem);
+  position: fixed;
+  z-index: 940;
+  top: 10vh;
+  bottom: 9vh;
+  left: 12vw;
+  right: calc(var(--panel-w) + var(--panel-gap) + 1.6rem);
+  border-radius: 1.4rem;
+  overflow: hidden;
+  background: #0d0e0b;
+  border: 1px solid var(--panel-line);
+  box-shadow: 0 40px 110px rgba(0,0,0,.6);
+  opacity: 0;
+  transform: translateY(14px) scale(.985);
+  pointer-events: none;
+  transition: opacity .4s var(--ease), transform .55s var(--ease);
+}
+.xpPreview.is-open{ opacity: 1; transform: none; }
+.xpPreview[hidden]{ display: none; }
+.xpPreview__pic{
+  position: absolute; inset: 0;
+  background: #0d0e0b center top / cover no-repeat;
+}
+.xpPreview.is-blank .xpPreview__pic{
+  background-image: radial-gradient(120% 90% at 20% 10%, rgba(255,194,75,.22), transparent 60%),
+                    linear-gradient(160deg, #1d1f19, #0d0e0b);
+}
+.xpPreview__pic::after{
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(8,9,7,.94) 0%, rgba(8,9,7,.72) 24%, rgba(8,9,7,0) 52%);
+}
+.xpPreview__text{
+  position: absolute; left: 0; right: 0; bottom: 0;
+  padding: clamp(1.4rem, 3vw, 2.6rem);
+  max-width: 46rem;
+}
+.xpPreview__field{
+  margin: 0 0 .5rem;
+  font-size: .78rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--accent);
+}
+.xpPreview__field:empty{ display: none; }
+.xpPreview__org{
+  margin: 0 0 .6rem;
+  font-size: clamp(1.8rem, 3.4vw, 3rem); font-weight: 600; line-height: 1.05;
+  color: var(--ink);
+}
+.xpPreview__about{ margin: 0; max-width: 36rem; font-size: clamp(.9rem, 1.1vw, 1.02rem); line-height: 1.55; color: var(--ink-dim); }
+.xpPreview.is-swap .xpPreview__pic, .xpPreview.is-swap .xpPreview__text{ animation: xpSwap .4s var(--ease); }
+@keyframes xpSwap{ from{ opacity: .3; } to{ opacity: 1; } }
+@media (max-width: 900px){ .xpPreview{ display: none !important; } }
+@media (prefers-reduced-motion: reduce){ .xpPreview, .xpPreview.is-swap *{ transition: none; animation: none !important; } }
+
 .panel__cta{
   display: inline-flex;
   align-items: center;

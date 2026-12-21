@@ -97,13 +97,25 @@
   <button class="panel__close" id="panelClose" aria-label="Close">&times;</button>
   <h2 class="panel__title" id="panelTitle"></h2>
   <p class="panel__desc" id="panelDesc"></p>
+  <div class="panel__body" id="panelBody" hidden></div>
   <ul class="panel__tags" id="panelTags"></ul>
-  <a class="panel__cta" id="panelCta" href="#">Open<span aria-hidden="true">&nbsp;&rarr;</span></a>
+  <a class="panel__cta" id="panelCta" href="#"><span id="panelCtaLabel">Open</span><span aria-hidden="true">&nbsp;&rarr;</span></a>
   <div class="panel__nav">
     <button type="button" data-step="-1" aria-label="Previous item">&larr;</button>
     <button type="button" data-step="1" aria-label="Next item">&rarr;</button>
   </div>
 </aside>
+
+<!-- Experience preview: filled by js/app.js (showXpPreview) while the
+     Experience panel is open; follows the role under the pointer. -->
+<div class="xpPreview" id="xpPreview" aria-live="polite" hidden>
+  <div class="xpPreview__pic"></div>
+  <div class="xpPreview__text">
+    <p class="xpPreview__field"></p>
+    <p class="xpPreview__org"></p>
+    <p class="xpPreview__about"></p>
+  </div>
+</div>
 
 <!-- Keyboard / screen-reader access to every hotspot -->
 <nav class="srnav" id="srnav" aria-label="Objects on the desk"></nav>

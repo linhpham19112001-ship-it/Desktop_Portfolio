@@ -48,49 +48,66 @@
     html: `<h4>${name}</h4>${html}
            <ul>
              <li><b>Used for</b><i>${role}</i></li>
-             <li><b>Since</b><i>${since}</i></li>
+             ${since ? `<li><b>Since</b><i>${since}</i></li>` : ''}
            </ul>`
   });
 
   const WINDOWS = {
     about: {
       title: 'About me',
-      w: 460, h: 300,
-      html: `<h4>Hello</h4>
-             <p>Designer working across identity and interface. I like systems
-                that stay useful long after the launch post.</p>
-             <p>This desk is the real one, more or less. Open the folder for
-                the work, or pull the sticky note off the monitor if you would
-                rather just send me a message.</p>`
+      w: 480, h: 400,
+      // From the LinkedIn About, the CV and LinkedIn education (Dec 2026).
+      html: `<h4>Hello, I'm Nhat Linh</h4>
+             <p>Graphic designer in Hanoi, around four years in. My core is brand
+                identity: research and positioning, logo systems, type, colour and
+                the guidelines that hold it together. Then I carry it across social,
+                packaging, websites, motion and print, so the brand feels the same
+                wherever people meet it.</p>
+             <p>Now at Percept (8DIGIT, Australia) and freelancing for QCC Mastery
+                Hub. Before that FSEL, VnExpress, EMSO, CyStack and StarLink.</p>
+             <h4>Education</h4>
+             <ul>
+               <li><b>Multimedia Communication, PTIT</b><i>2020 – 2024</i></li>
+               <li><b>IT, Hanoi University of Architecture</b><i>2019 – 2020</i></li>
+               <li><b>Adobe Certified Associate, Illustrator</b><i>2022</i></li>
+               <li><b>TOEIC 730, IIG Vietnam</b><i>2022</i></li>
+             </ul>
+             <h4>Toolkit</h4>
+             <p>Illustrator, Photoshop, After Effects, Premiere, Figma, Blender,
+                Maya, CapCut.</p>
+             <p>Open the folder for the work, or pull the sticky note off the
+                monitor to send me a message.</p>`
     },
     folder: {
       title: 'Folder',
-      w: 470, h: 320,
+      w: 470, h: 340,
       html: `<h4>Selected work</h4>
              <ul>
-               <li><b>Ridgeline Identity</b><i>2026</i></li>
-               <li><b>Field Notes App</b><i>2025</i></li>
-               <li><b>Paper &amp; Pixel</b><i>2024</i></li>
-               <li><b>Studio Halo Rebrand</b><i>2023</i></li>
+               <li><b>Percept identity</b><i>2025</i></li>
+               <li><b>FSEL brand &amp; launch event</b><i>2024</i></li>
+               <li><b>VnExpress infographics</b><i>2025</i></li>
+               <li><b>Koolkutela campaigns</b><i>2023 – now</i></li>
+               <li><b>Lumi Sport</b><i>2024</i></li>
+               <li><b>Gốm và mình</b><i>2023</i></li>
              </ul>
-             <p>Case studies are on the way — this list is a placeholder.</p>`
+             <p>The books on the shelf hold the full work.</p>`
     },
 
-    photoshop:    tool('Photoshop',    'Retouching, texture, mockups',   '2016',
+    photoshop:    tool('Photoshop',    'Retouching, texture, mockups',   '',
                        `<p>Where the pixels get pushed. Most of the surface work on this desk started here.</p>`),
-    illustrator:  tool('Illustrator',  'Logos, icons, vector systems',   '2016',
+    illustrator:  tool('Illustrator',  'Logos, icons, vector systems',   '',
                        `<p>Anything that has to survive being printed the size of a building.</p>`),
-    capcut:       tool('Capcut',       'Quick social cuts',              '2022',
+    capcut:       tool('Capcut',       'Quick social cuts',              '',
                        `<p>Fast edits when the timeline does not deserve a real NLE.</p>`),
-    claude:       tool('Claude',       'Writing, research, prototyping', '2024',
+    claude:       tool('Claude',       'Writing, research, prototyping', '',
                        `<p>The pair programmer that built most of this desktop, honestly.</p>`),
-    aftereffects: tool('After Effect', 'Motion, UI animation',           '2018',
+    aftereffects: tool('After Effect', 'Motion, UI animation',           '',
                        `<p>Where static layouts learn to move.</p>`),
-    premiere:     tool('Premiere',     'Long-form edit, colour',         '2018',
+    premiere:     tool('Premiere',     'Long-form edit, colour',         '',
                        `<p>For the cuts that need a proper timeline.</p>`),
-    blender:      tool('Blender',      '3D scenes, product renders',     '2021',
+    blender:      tool('Blender',      '3D scenes, product renders',     '',
                        `<p>The scene you are looking at was staged in here.</p>`),
-    figma:        tool('Figma',        'Product UI, design systems',     '2019',
+    figma:        tool('Figma',        'Product UI, design systems',     '',
                        `<p>Where the interface work actually lives.</p>`)
   };
 

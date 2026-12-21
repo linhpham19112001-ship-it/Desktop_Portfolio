@@ -91,9 +91,43 @@ const ITEMS = [
     file: 'assets/scene/desktop_0002_Calendar.webp', x: 2673, y: 1593, w: 397, h: 401,
     title: 'Experience',
     cat:   'Track record',
-    desc:  'Where I have worked, what I shipped while I was there, and what stuck.',
-    tags:  ['Roles', 'Years'],
-    href:  '#experience'
+    desc:  'Around four years of brand, visual and motion work, in-house and freelance, for teams in Vietnam and Australia.',
+    tags:  ['2021 – now', 'In-house & freelance'],
+    // Roles from the CV and LinkedIn (Dec 2026), newest first. Rendered as
+    // the timeline in the panel; hovering a role fills the preview card in
+    // the middle of the screen (#xpPreview) with its picture and short facts.
+    xp: [
+      { when: 'Aug 2025 – now', role: 'Graphic Designer', org: 'Percept · 8DIGIT', span: '1 yr 5 mos',
+        type: 'Full-time', place: 'Hanoi · Australian team', img: 'assets/work/branding/percept/05.jpg',
+        field: 'Credit, marketing & engineering · Australia',
+        about: 'One name for three practices: credit, marketing and engineering professionals working to an international standard.' },
+      { when: 'Sep 2025 – now', role: 'Freelance Graphic Designer & Editor', org: 'QCC Mastery Hub', span: '1 yr 4 mos',
+        type: 'Freelance', place: 'Ho Chi Minh City · Remote', img: 'assets/work/visual/qcc-mastery-agency/1.jpg',
+        field: 'Branding & social media agency',
+        about: 'Builds positioning and high-performing social channels for personal brands, startups and SMEs.' },
+      { when: 'Jun – Aug 2025', role: 'Freelance Graphic Designer', org: 'VnExpress.net', span: '3 mos',
+        type: 'Freelance', place: 'Hanoi · Remote', img: 'assets/work/visual/vnexpress/1.jpg',
+        field: 'Journalism & digital media',
+        about: 'One of Vietnam’s leading online newspapers, known for timely, data-driven reporting.' },
+      { when: 'May 2024 – Sep 2025', role: 'Graphic Designer', org: 'Five-star E-learning (FSEL)', span: '1 yr 5 mos',
+        type: 'Full-time, then freelance', place: 'Hanoi · On-site', img: 'assets/work/posm/fsel-launching/1.jpg',
+        field: 'Education & e-learning',
+        about: 'An interactive online language-learning platform in Atlantic Education Group, bringing classroom methods online.' },
+      { when: 'Mar – Jun 2024', role: 'Graphic Designer', org: 'EMSO Vietnam', span: '4 mos',
+        type: 'Full-time', place: 'Hanoi · Hybrid', img: 'assets/work/freelancer/50.webp',
+        field: 'Social network & seller community',
+        about: 'A Vietnamese social network, “Mạng xã hội vì người Việt”, with a community for online sellers.' },
+      { when: 'Oct – Dec 2022', role: 'Graphic Designer Intern', org: 'CyStack', span: '3 mos',
+        type: 'Internship', place: 'Hanoi · On-site', img: 'assets/work/visual/cystack/1.jpg',
+        field: 'Cybersecurity',
+        about: 'A Vietnamese cybersecurity company behind WhiteHub bug bounty, SafeChain blockchain monitoring and Locker password manager.' },
+      { when: 'Oct 2021 – Jul 2022', role: 'Graphic Designer', org: 'StarLink Vietnam', span: '10 mos',
+        type: 'Full-time', place: 'Hanoi · Remote', img: 'assets/work/visual/starlink/1.jpg',
+        field: 'Education & language training',
+        about: 'An English language centre for students and parents, built to feel young, friendly and trustworthy.' }
+    ],
+    ctaLabel: 'View LinkedIn',
+    href:  'https://www.linkedin.com/in/pham-linh-711431325/'
   },
   {
     file: 'assets/scene/desktop_0003_monitor.webp', x: 1486, y: 805, w: 1177, h: 1175,
@@ -101,9 +135,25 @@ const ITEMS = [
     zoomTo: { x: 1624, y: 910, w: 906, h: 702 },  // ...and frame the glass, not the whole case
     title: 'Profile',
     cat:   'Hello',
-    desc:  'Designer working across identity and interface. I like systems that stay useful long after the launch post.',
-    tags:  ['Bio', 'CV'],
-    href:  '#about'
+    desc:  'Nhat Linh, graphic designer in Hanoi. Around four years helping brands, from small local shops to larger companies, build identities that are clear, consistent and built to last.',
+    tags:  ['Brand identity', 'Visual', 'Motion'],
+    // From the LinkedIn About, the CV and the education section (Dec 2026).
+    html:  `<p>My core is brand identity: research and positioning, logo systems, type,
+      colour and the guidelines that keep it coherent. Then I carry it across packaging,
+      social, websites, motion and print, so the brand feels the same wherever people meet it.</p>
+      <p>I also run the project side: working with clients, turning goals into a clear
+      direction, and delivering on time.</p>
+      <h5>Toolkit</h5>
+      <ul class="chips"><li>Illustrator</li><li>Photoshop</li><li>After Effects</li><li>Premiere</li><li>Figma</li><li>Blender</li><li>Maya</li><li>CapCut</li></ul>
+      <h5>Education</h5>
+      <dl class="facts">
+        <dt>2020 – 2024</dt><dd>Bachelor of Multimedia Communication, PTIT <i>(GPA 3.33)</i></dd>
+        <dt>2019 – 2020</dt><dd>Information Technology, Hanoi University of Architecture</dd>
+        <dt>2022</dt><dd>Adobe Certified Associate, Illustrator <i>(Udemy)</i></dd>
+        <dt>2022</dt><dd>TOEIC 730 <i>(IIG Vietnam)</i></dd>
+      </dl>`,
+    ctaLabel: 'View LinkedIn',
+    href:  'https://www.linkedin.com/in/pham-linh-711431325/'
   },
   {
     // The tower is the one object whose INSIDE is the content: it opens the
@@ -991,6 +1041,51 @@ function step(dir){
 
 /* ---- panel -------------------------------------------------- */
 
+/* ---- experience preview --------------------------------------
+   Experience opens as a timeline in the panel; the card in the middle of
+   the screen previews whichever role the pointer (or focus) is on: the
+   company's work, then role, dates, type, place and one line. */
+const esc = (t) => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+function xpList(list){
+  return '<ol class="xp">' + list.map((r, i) =>
+    `<li tabindex="0" data-i="${i}"><span class="xp__when">${esc(r.when)}</span><b>${esc(r.role)}</b><i>${esc(r.org)}</i></li>`
+  ).join('') + '</ol>';
+}
+function showXpPreview(r){
+  const card = $('#xpPreview');
+  if (!card) return;
+  const pic = card.querySelector('.xpPreview__pic');
+  card.classList.toggle('is-blank', !r.img);
+  pic.style.backgroundImage = r.img ? `url("${r.img}")` : '';
+  card.querySelector('.xpPreview__org').textContent   = r.org;
+  card.querySelector('.xpPreview__field').textContent = r.field || '';
+  card.querySelector('.xpPreview__about').textContent = r.about || '';
+  card.hidden = false;
+  card.classList.remove('is-swap'); void card.offsetWidth; card.classList.add('is-swap');
+  requestAnimationFrame(() => card.classList.add('is-open'));
+}
+function hideXpPreview(){
+  const card = $('#xpPreview');
+  if (!card) return;
+  card.classList.remove('is-open');
+  setTimeout(() => { if (!card.classList.contains('is-open')) card.hidden = true; }, 400);
+}
+function bindXpPreview(body, list){
+  const items = [...body.querySelectorAll('.xp li')];
+  const pick = (li) => {
+    items.forEach(x => x.classList.toggle('is-on', x === li));
+    showXpPreview(list[+li.dataset.i]);
+  };
+  items.forEach(li => {
+    li.addEventListener('mouseenter', () => pick(li));
+    li.addEventListener('focus', () => pick(li));
+    li.addEventListener('click', () => pick(li));
+  });
+  // Preload the pictures so the card swaps without a blank flash.
+  list.forEach(r => { if (r.img){ const im = new Image(); im.src = r.img; } });
+  if (items[0]) pick(items[0]);
+}
+
 function fillPanel(item){
   $('#panelTitle').textContent = item.title;
   $('#panelDesc').textContent  = item.desc;
@@ -1003,15 +1098,26 @@ function fillPanel(item){
     tags.appendChild(li);
   });
 
+  const body = $('#panelBody');
+  body.innerHTML = item.xp ? xpList(item.xp) : (item.html || '');
+  body.hidden = !item.xp && !item.html;
+  body.scrollTop = 0;
+  if (item.xp) bindXpPreview(body, item.xp); else hideXpPreview();
+
   const cta = $('#panelCta');
   cta.href = item.href || '#';
   cta.hidden = !item.href;
+  $('#panelCtaLabel').textContent = item.ctaLabel || 'Open';
+  // Off-site links open in a new tab; in-page anchors stay put.
+  if (/^https?:/.test(item.href || '')){ cta.target = '_blank'; cta.rel = 'noopener noreferrer'; }
+  else { cta.removeAttribute('target'); cta.removeAttribute('rel'); }
 
   panel.hidden = false;
   requestAnimationFrame(() => panel.classList.add('is-open'));
 }
 
 function closePanel(){
+  hideXpPreview();
   panel.classList.remove('is-open');
   setTimeout(() => { if (!panel.classList.contains('is-open')) panel.hidden = true; }, 600);
 }

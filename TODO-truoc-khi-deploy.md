@@ -1,37 +1,57 @@
-# Việc cần làm trước khi đưa portfolio lên online
+# Việc cần làm trước khi đẩy repo & đưa portfolio lên online
 
-Ghi ngày 06/11/2026. Làm **một lượt khi đã bỏ đủ ảnh Visual Design**, trước khi deploy.
+Cập nhật ngày 16/12/2026 theo hiện trạng thực tế của `Webdesk to deploy/`.
 
-## Vì sao
+---
 
-Ảnh landing của Visual Design rất dài. Một ảnh 2400 × 20977 (FSEL) là khoảng 50 triệu điểm ảnh:
+## 1. Ảnh nặng ở Visual Design & POSM (tối ưu tải & Safari/mobile)
 
-- trình duyệt phải giải nén ra khoảng 200 MB RAM, máy yếu và điện thoại sẽ khựng khi mở, cuộn, zoom;
-- Safari trên iPhone giới hạn khoảng 16 triệu điểm ảnh, ảnh lớn hơn bị hạ nét hoặc không hiện;
-- 6,9 MB một ảnh, qua 4G mất 2–5 giây.
+Ảnh landing rất dài giải nén tốn nhiều RAM trên điện thoại (Safari trên iPhone giới hạn ~16 triệu điểm ảnh) và tải chậm qua 4G.
 
-Hiện trạng (06/11): ảnh xuất JPG rộng 2400px, chất lượng 88, từ PNG gốc trong `image/visual design/`.
+**Đã làm:**
+- `js/work.js` đã có `loadWithProgress()` (hiện thanh tải % + MB và `decode()` trước khi hiện) và hỗ trợ `parts` (`.work__stack`, `PART_PAD = 32`) để ghép nhiều lát ảnh liền mạch.
+- **FSEL** (`assets/work/visual/fsel/`) đã chuyển sang WebP và cắt đôi: `1a.webp` (2400×10534, 1,33 MB) + `1b.webp` (2400×10533, 1,46 MB) — tổng 2,79 MB (giảm từ `1.jpg` 6,9 MB).
+- **Fre is 3+** (`assets/work/visual/fre-is-3/`) đã xuất 5 file `.webp` (`1.webp`–`5.webp`, tổng 2,03 MB, có ảnh động).
 
-| Dự án | File | Cỡ | Dung lượng |
-|---|---|---|---|
-| FSEL | `assets/work/visual/fsel/1.jpg` | 2400×20977 | 6,9 MB |
-| Gốm và mình | `assets/work/visual/gom-va-minh/1.jpg` | 2400×9555 | 2,7 MB |
-| Koolkutela | `assets/work/visual/kkla/1.jpg` | 2400×12019 | 3,8 MB |
-| Cystack | `assets/work/visual/cystack/1.jpg` | 2400×1927 | 0,6 MB |
+**Vẫn cần làm (nếu muốn nhẹ và mượt trên điện thoại):**
+1. **Đổi sang WebP + cắt lát (~2400 × 2400 px) cho các ảnh JPG dài còn lại:**
+   - Visual Design:
+     - `first-support/1.jpg` — 2400×12394, **4,15 MB**
+     - `kkla/1.jpg` — 2400×12019, **3,71 MB**
+     - `vnexpress/1.jpg` — 2400×13803, **2,80 MB**
+     - `lumi/1.jpg` — 2400×8833, **2,76 MB**
+     - `gom-va-minh/1.jpg` — 2400×9555, **2,64 MB**
+     - Các ảnh vừa (`starlink` 0,90 MB, `qcc-mastery-agency` 0,87 MB, `a-b-vietnam` 0,60 MB, `cystack` 0,59 MB, `funwise` 0,52 MB, `menso` 0,42 MB): có thể đổi sang WebP để nhẹ thêm.
+   - POSM & Event (`layout: 'landing'`):
+     - `chuyen-cu-ha-noi/1.jpg`, `2.jpg`, `3.jpg` — tổng **5,68 MB**
+     - `fsel-launching/1.jpg` (**1,90 MB**), `lite-megazine/1.jpg` (**1,73 MB**), `fsa-booklet/1.jpg` (**1,65 MB**)
+2. **Hai cỡ theo màn hình (`srcset`):** ~1200px cho điện thoại, 2400px cho máy tính (nếu cần giảm dung lượng di động tối đa).
+3. **Thay 3 dự án Visual Design còn dùng `DEMO_LANDING`:** `Koichi Studio`, `Parro.mood`, `Koji Ezy` (hoặc bỏ tạm khỏi danh sách nếu chưa có ảnh thật), rồi xoá `DEMO_LANDING` và thư mục `assets/work/visual/_demo/`.
 
-## Cần làm
+---
 
-1. **Cắt ảnh dài thành lát** khoảng 2400 × 2400, xếp liền nhau trong cùng một ô (người xem vẫn thấy một ảnh liền). Trình duyệt chỉ tải và giải nén lát đang hiện; zoom chỉ phóng một lát.
-   Sửa `js/work.js`: dự án landing nhận danh sách lát thay cho một `file`; zoom (`zoomIn` / `runZoom`) áp lên từng lát.
-2. **Đổi sang WebP** (nhẹ hơn JPG khoảng 30–40%, cùng độ nét). README cũng dặn dùng WebP.
-3. **Hai cỡ theo màn hình** bằng `srcset`: khoảng 1200px cho điện thoại, 2400px cho máy tính.
-4. Làm cho **mọi ảnh Visual Design** đã có lúc đó (cả các dự án còn đang dùng ảnh demo khi đã thay ảnh thật), rồi xoá `DEMO_LANDING` và thư mục `assets/work/visual/_demo/` nếu không còn dự án nào dùng.
-5. Thử trên điện thoại thật (iPhone Safari + Android Chrome) và máy yếu: mở, cuộn, zoom.
+## 2. Nội dung chữ & tài nguyên còn thiếu
 
-Mục tiêu: FSEL trên điện thoại còn khoảng 1–1,5 MB, chia nhiều lát nhỏ.
+- **Photography** (`assets/photos/`): thư mục đang trống; `js/work.js` đang để tạm `shots: 24`. Cần thả ảnh thật (`01.webp`…) và sửa `shots`.
+- **Branding (`js/work.js`)**: cả 12 brand đã đủ ảnh `.jpg`, nhưng 8/12 brand còn `desc: ''` (`Percept`, `Asterox`, `Material Band`, `Dingli`, `Broker by Trade (BBT)`, `Alpha Media`, `Parro.mood19`, `PL shopet`). Còn `FSEL`, `FSEL Japan`, `Gốm và mình`, `Khoi` vẫn mang mô tả nháp từ trước.
+- **Motion Graphic & 3D**:
+  - `FSA Light finding light`: mới có embed Instagram, chưa có clip/ảnh local.
+  - `Parro.mood19`: chưa có `meta` / `desc`.
+  - `3D animation`: mới có link YouTube, chưa có `media` hiển thị trong lưới.
+  - `3D Modeling`: `meta` / `tools` / `desc` vẫn là bản nháp.
+- **POSM & Event**: `Apogee profile` chưa có ảnh và `desc` (đang bị ẩn bởi `bare: true`).
+- **AI flow**: `8digit tools — Social Studio` đang `shots: 0` (chỉ chạy wireframe, chưa có ảnh chụp màn hình).
+- **Workflow (`js/flow.js`)**: 6 đoạn `desc` và `spec` trong `STEPS` vẫn là bản nháp (`DRAFT`).
+- **Profile (`js/app.js`)**: nút CTA đang trỏ LinkedIn (`View LinkedIn`); cân nhắc bổ sung link CV (PDF) nếu cần.
 
-## Ghi chú liên quan
+---
 
-- Zoom tại chỗ (06/11): `ZOOM = 1.6`, `EASE = 0.14` ở đầu phần zoom trong `js/work.js`. `will-change` chỉ bật khi ảnh đang chuyển động để ảnh dừng là nét.
-- Branding dùng chung khung bento của Percept (`BRAND_BOARD` trong `js/work.js`), ảnh `01.jpg` … `19.jpg` theo đúng thứ tự ô của Percept. Ảnh Percept rộng 1600px là đủ, không cần cắt.
-- Mô tả, thời gian, vai trò của FSEL, Gốm và mình, Cystack, Koolkutela (Visual Design) vẫn là chữ demo.
+## 3. Dọn repo & kiểm tra trước khi push / deploy
+
+- **Git working tree (`Webdesk to deploy/`)**: hiện đang có sửa đổi chưa commit (`index.html`, `css/styles.css`, `css/work.css`, `js/app.js`, `js/mini.js`, `js/work.js`) và nhiều file untracked (`assets/desktop/logo-cup*.svg`, `assets/work/freelancer/`, `assets/work/posm/`, 5 thư mục trong `assets/work/visual/`, và `draft/`).
+- **Thư mục không dùng để deploy**:
+  - `image/` đã nằm trong `.gitignore`.
+  - `draft/` (`fsa draft.png`, `lumi draft.png`) **chưa** nằm trong `.gitignore` — nên xoá hoặc thêm vào `.gitignore` trước khi commit/push.
+  - `assets/work/branding/_intro/` và `assets/work/visual/_intro/intro.webp` (4,95 MB) không còn được code gọi tới sau khi bỏ intro cover — có thể xoá cho nhẹ repo.
+  - `PREVIEW.bat`, `tools/`, `README.md`, `TODO-truoc-khi-deploy.md` chỉ phục vụ cục bộ (có thể giữ trên repo nhưng không cần đưa lên host tĩnh nếu muốn gọn).
+- **Responsive & thiết bị thật**: kiểm tra lại trên iPhone Safari + Android Chrome (đặc biệt chế độ ngang trên điện thoại, thẻ `#xpPreview`, shelf Motion/Branding/Visual) và máy cấu hình yếu.
