@@ -98,31 +98,27 @@ const ITEMS = [
     // the middle of the screen (#xpPreview) with its picture and short facts.
     xp: [
       { when: 'Aug 2025 – now', role: 'Graphic Designer', org: 'Percept · 8DIGIT', span: '1 yr 5 mos',
-        type: 'Full-time', place: 'Hanoi · Australian team', img: 'assets/work/branding/percept/05.jpg',
+        type: 'Full-time', place: 'Hanoi · Australian team', img: 'assets/work/experience/percept.webp', pos: 'center 25%',
         field: 'Credit, marketing & engineering · Australia',
         about: 'One name for three practices: credit, marketing and engineering professionals working to an international standard.' },
       { when: 'Sep 2025 – now', role: 'Freelance Graphic Designer & Editor', org: 'QCC Mastery Hub', span: '1 yr 4 mos',
-        type: 'Freelance', place: 'Ho Chi Minh City · Remote', img: 'assets/work/visual/qcc-mastery-agency/1.jpg',
+        type: 'Freelance', place: 'Ho Chi Minh City · Remote', img: 'assets/work/experience/qcc.webp', fit: 'width', bg: '#837ef6',
         field: 'Branding & social media agency',
         about: 'Builds positioning and high-performing social channels for personal brands, startups and SMEs.' },
       { when: 'Jun – Aug 2025', role: 'Freelance Graphic Designer', org: 'VnExpress.net', span: '3 mos',
-        type: 'Freelance', place: 'Hanoi · Remote', img: 'assets/work/visual/vnexpress/1.jpg',
+        type: 'Freelance', place: 'Hanoi · Remote', img: 'assets/work/experience/vnexpress.webp', pos: 'center',
         field: 'Journalism & digital media',
         about: 'One of Vietnam’s leading online newspapers, known for timely, data-driven reporting.' },
       { when: 'May 2024 – Sep 2025', role: 'Graphic Designer', org: 'Five-star E-learning (FSEL)', span: '1 yr 5 mos',
-        type: 'Full-time, then freelance', place: 'Hanoi · On-site', img: 'assets/work/posm/fsel-launching/1.jpg',
+        type: 'Full-time, then freelance', place: 'Hanoi · On-site', img: 'assets/work/experience/fsel.webp', pos: '35% center',
         field: 'Education & e-learning',
         about: 'An interactive online language-learning platform in Atlantic Education Group, bringing classroom methods online.' },
-      { when: 'Mar – Jun 2024', role: 'Graphic Designer', org: 'EMSO Vietnam', span: '4 mos',
-        type: 'Full-time', place: 'Hanoi · Hybrid', img: 'assets/work/freelancer/50.webp',
-        field: 'Social network & seller community',
-        about: 'A Vietnamese social network, “Mạng xã hội vì người Việt”, with a community for online sellers.' },
       { when: 'Oct – Dec 2022', role: 'Graphic Designer Intern', org: 'CyStack', span: '3 mos',
-        type: 'Internship', place: 'Hanoi · On-site', img: 'assets/work/visual/cystack/1.jpg',
+        type: 'Internship', place: 'Hanoi · On-site', img: 'assets/work/experience/cystack.webp', pos: 'center',
         field: 'Cybersecurity',
         about: 'A Vietnamese cybersecurity company behind WhiteHub bug bounty, SafeChain blockchain monitoring and Locker password manager.' },
       { when: 'Oct 2021 – Jul 2022', role: 'Graphic Designer', org: 'StarLink Vietnam', span: '10 mos',
-        type: 'Full-time', place: 'Hanoi · Remote', img: 'assets/work/visual/starlink/1.jpg',
+        type: 'Full-time', place: 'Hanoi · Remote', img: 'assets/work/experience/starlink.webp', pos: 'center 45%',
         field: 'Education & language training',
         about: 'An English language centre for students and parents, built to feel young, friendly and trustworthy.' }
     ],
@@ -1057,6 +1053,11 @@ function showXpPreview(r){
   const pic = card.querySelector('.xpPreview__pic');
   card.classList.toggle('is-blank', !r.img);
   pic.style.backgroundImage = r.img ? `url("${r.img}")` : '';
+  // `pos` picks the part that survives the crop; `fit: 'width'` shows a very wide
+  // banner whole, on its own colour (`bg`), instead of cutting its sides.
+  pic.style.backgroundPosition = r.pos || '';
+  pic.style.backgroundSize     = r.fit === 'width' ? '100% auto' : '';
+  pic.style.backgroundColor    = r.bg || '';
   card.querySelector('.xpPreview__org').textContent   = r.org;
   card.querySelector('.xpPreview__field').textContent = r.field || '';
   card.querySelector('.xpPreview__about').textContent = r.about || '';

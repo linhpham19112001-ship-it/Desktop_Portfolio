@@ -516,27 +516,27 @@
    frames: the cards are the look. */
 /* cqw inside the grid's own rules would measure the grid's ancestor,
    so the container is the detail pane it sits in. */
-.work[data-cat="branding"][data-frame="bento"] .work__detail{
+.work:is([data-cat="branding"],[data-cat="posm"])[data-frame="bento"] .work__detail{
   container-type: inline-size;
 }
-.work[data-cat="branding"][data-frame="bento"] .work__grid{
+.work:is([data-cat="branding"],[data-cat="posm"])[data-frame="bento"] .work__grid{
   --gap: calc(100cqw * 96 / 7776);
   grid-template-columns: repeat(4, 1fr);
   grid-auto-rows: calc((100cqw - 3 * var(--gap)) / 4);
   gap: var(--gap);
 }
-.work[data-cat="branding"][data-frame="bento"] .work__tile{
+.work:is([data-cat="branding"],[data-cat="posm"])[data-frame="bento"] .work__tile{
   aspect-ratio: auto;
   border-radius: 1.4rem;
 }
 /* A `board` project (js/work.js) is one fixed picture: the grid becomes a
    box at the board's ratio (set inline) and each tile sits at its own
    percentage spot, so the artwork's gutters and ratios carry over exactly. */
-.work[data-cat="branding"][data-frame="bento"] .work__grid.work__grid--board{
+.work:is([data-cat="branding"],[data-cat="posm"])[data-frame="bento"] .work__grid.work__grid--board{
   display: block;
   position: relative;
 }
-.work[data-cat="branding"][data-frame="bento"] .work__grid--board .work__tile{
+.work:is([data-cat="branding"],[data-cat="posm"])[data-frame="bento"] .work__grid--board .work__tile{
   position: absolute;
   min-height: 0;
   border-radius: var(--tile-r, .7rem);
@@ -936,7 +936,7 @@
   }
   /* Phone: bento keeps its four columns — the cells just get smaller —
      so only the corners, which would swallow a 5rem tile, shrink. */
-  .work[data-cat="branding"][data-frame="bento"] .work__grid .work__tile:nth-child(n):nth-child(n){
+  .work:is([data-cat="branding"],[data-cat="posm"])[data-frame="bento"] .work__grid .work__tile:nth-child(n):nth-child(n){
     aspect-ratio: auto;
     border-radius: .7rem;
   }
@@ -1133,6 +1133,15 @@ html.has-custom-cursor .work .work__tile.is-zoomed *{
   font: 600 .78rem/1 var(--font);
 }
 .work__media--ig{ background: #fff; }
+.work__media--player{ background: #000; }
+.work__media--player.is-auto iframe{ pointer-events: none; }   /* no YouTube chrome on hover */
+/* A lone player fills the right pane; the video keeps its shape on black. */
+.work__detail:has(> .work__grid--screen){ padding: 0; overflow: hidden; display: block; }
+.work__detail > .work__grid.work__grid--screen,
+.work__grid--screen .work__reel,
+.work__grid--screen .work__reelRow{ height: 100%; margin: 0; padding: 0; }
+.work__grid--screen .work__media{ height: 100%; aspect-ratio: auto !important; border: 0; border-radius: 0; }
+.work__media--player iframe,
 .work__media--ig iframe{ width: 100%; height: 100%; border: 0; display: block; }
 @media (max-width: 640px){ .work__reelRow{ flex-wrap: wrap; } .work__reelRow > .work__media{ flex-basis: 100% !important; } }
 

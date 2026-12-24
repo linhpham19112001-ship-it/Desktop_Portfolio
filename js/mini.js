@@ -64,7 +64,7 @@
                 packaging, websites, motion and print, so the brand feels the same
                 wherever people meet it.</p>
              <p>Now at Percept (8DIGIT, Australia) and freelancing for QCC Mastery
-                Hub. Before that FSEL, VnExpress, EMSO, CyStack and StarLink.</p>
+                Hub. Before that FSEL, VnExpress, CyStack and StarLink.</p>
              <h4>Education</h4>
              <ul>
                <li><b>Multimedia Communication, PTIT</b><i>2020 – 2024</i></li>

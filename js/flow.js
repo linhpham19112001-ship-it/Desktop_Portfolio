@@ -1,292 +1,261 @@
 /* ============================================================
    Workflow — what the PC case on the desk opens
    ------------------------------------------------------------
-   Six components wired as one signal path, because that is what
-   a computer actually is and what the work actually is: power
-   comes in at one end, something finished leaves at the other,
-   and every stage only ever gets what the stage before it
-   handed over.
+   The case opens and you look inside it: one machine, six parts,
+   each doing the same JOB in the computer that its step does in
+   the work. RAM is research because RAM holds a great deal at
+   once and then clears; fans are feedback because a system under
+   load needs somewhere to put the heat. If a step ever stops
+   matching its part, swap the part rather than stretching the
+   metaphor.
 
-   The mapping is meant to be structural, not decorative — each
-   part earns its step by doing the same JOB in the machine that
-   the step does in the work. RAM is research because RAM holds
-   a great deal at once and then clears; fans are feedback
-   because a system under load needs somewhere to put the heat.
-   If a step ever stops matching its part, swap the part rather
-   than stretching the metaphor.
-
-   It is a diagram and nothing else — no frame, no card chrome,
-   just the parts and their wiring floating on the blurred desk.
-   At rest it says only what each part is. Point at one and it
-   grows, its writing arrives, and the trace lights up to it, so
-   the path fills in as far as you have reached.
-
-   Reading order is a serpentine: 01→02→03 across the top, then
-   down and 04→05→06 back across the bottom. css/flow.css owns
-   that geometry — it places 04/05/06 in reverse column order,
-   so the DOM stays in plain 1..6 order and nothing here has to
-   know about it.
+   Two halves, one state:
+     left   the steps as a list, the live one opened up
+     right  the machine (SCENE), the live part powered on and the
+            current running to it along the traces
+   Point at a part or pick a step, both sides follow. Left alone,
+   it walks itself through the six steps like a machine booting;
+   the first touch stops that for good, so it never moves under
+   someone who is reading.
 
    >>> EDIT ME: STEPS below is the whole content model.
+   `part`  the component's name, shown small beside the step
+   `step`  the stage of work
+   `desc`  the paragraph shown while the step is open
+   Order matters: it is the order of the parts (data-part) and of
+   the traces (data-trace, the hop INTO that part) in SCENE.
 
-   `part` / `full` — the component, short and spelled out.
-   `step` / `role` — the stage of work, and its one-line job.
-   `desc`          — the paragraph shown when the card is open.
-   `spec`          — a line in PC-spec grammar that is really
-                     about the work. Optional; drop it and the
-                     line simply does not render.
-   `icon`          — which drawing in PARTS below to use.
-
-   >>> The `desc` texts are DRAFTS. They describe a plausible
-       design process, not a verified account of yours — read
-       each one and rewrite it in your own terms before this
-       goes anywhere public.
+   >>> The `desc` texts are DRAFTS, a plausible design process and
+   not a verified account of Linh's — reread before going public.
    ============================================================ */
 
 const STEPS = [
-  {
-    icon: 'psu',
-    part: 'PSU',   full: 'Power supply',
-    step: 'Brief', role: 'Where the work gets its energy',
-    desc: 'Everything downstream inherits whatever comes out of here, so the first job is asking until the brief is clean. Dirty power, unstable machine.',
-    spec: 'Input · one conversation, plus the questions nobody wrote down'
-  },
-  {
-    icon: 'ram',
-    part: 'RAM',      full: 'Memory',
-    step: 'Research', role: 'Holding a great deal at once, briefly',
-    desc: 'References, constraints, whatever already exists — all loaded at once so it can be compared rather than remembered. Most of it gets cleared.',
-    spec: 'Capacity · 200 tabs, 3 survive'
-  },
-  {
-    icon: 'cpu',
-    part: 'CPU',     full: 'Processor',
-    step: 'Concept', role: 'Fewer cores, harder problems',
-    desc: 'The part that cannot be parallelised. One direction gets chosen and the rest thrown away, and no craft downstream rescues a wrong call here.',
-    spec: 'Clock · runs fastest away from the screen'
-  },
-  {
-    icon: 'gpu',
-    part: 'GPU',    full: 'Graphics',
-    step: 'Design', role: 'Where it becomes something you can look at',
-    desc: 'Layout, type, colour, motion. Fast and cheap to redo, which is exactly why it belongs after the decision rather than instead of it.',
-    spec: 'Output · the version you see, and six you do not'
-  },
-  {
-    icon: 'fan',
-    part: 'Cooling',  full: 'Fans',
-    step: 'Feedback', role: 'What stops it burning out',
-    desc: 'Any system under load needs somewhere to put the heat. Critique is not an interruption to the work — it is what stops it failing quietly.',
-    spec: 'Curve · rises with load, never off'
-  },
-  {
-    icon: 'ssd',
-    part: 'SSD',     full: 'Storage',
-    step: 'Handoff', role: 'What outlives the project',
-    desc: 'Named so someone else can find it, documented well enough to extend without me. The project ends; the files stay in service.',
-    spec: 'Retention · longer than the campaign'
-  }
+  { part: 'Bộ nguồn', step: 'Nhận brief',
+    desc: 'Mọi bước sau đều lấy năng lượng từ đây. Mình hỏi cho đến khi đề bài thật rõ: làm cho ai, để làm gì, khi nào cần xong.' },
+  { part: 'RAM', step: 'Nghiên cứu',
+    desc: 'Nạp cùng lúc thương hiệu, đối thủ và tư liệu tham khảo để đặt cạnh nhau mà so. Phần lớn sẽ được xóa đi, chỉ giữ thứ dùng được.' },
+  { part: 'CPU', step: 'Lên ý tưởng',
+    desc: 'Phần khó nhất và không thể làm tắt. Chọn một hướng, bỏ các hướng còn lại. Chọn sai ở đây thì làm đẹp đến mấy cũng khó cứu.' },
+  { part: 'Card đồ họa', step: 'Thiết kế',
+    desc: 'Ý tưởng bắt đầu hiện thành hình: bố cục, chữ, màu, chuyển động. Thử nhanh, sửa nhanh, vì hướng đi đã chốt từ trước.' },
+  { part: 'Quạt tản nhiệt', step: 'Nhận góp ý',
+    desc: 'Máy chạy nặng thì cần chỗ thoát nhiệt. Góp ý cũng vậy: mỗi vòng sửa giúp bài mát hơn, gọn hơn và đúng hơn.' },
+  { part: 'Ổ cứng', step: 'Bàn giao',
+    desc: 'File đặt tên rõ ràng, có hướng dẫn đi kèm, để người khác mở ra là dùng tiếp được mà không cần gọi mình.' }
 ];
 
-/* Line drawings of the parts, 64x48, stroked not filled — same weight as the
-   rest of the page's chrome. Inserted as markup from this constant table
-   only; nothing here is ever built from anything a visitor typed. */
-const PARTS = {
-  // A box with a fan grille and the kettle socket beside it.
-  psu: '<rect x="4" y="11" width="56" height="27" rx="2"/>' +
-       '<circle cx="21" cy="24.5" r="9"/><circle cx="21" cy="24.5" r="2"/>' +
-       '<rect x="40" y="16" width="12" height="9" rx="1.5"/>' +
-       '<path d="M40 31h12"/>',
+/* The machine, 800x590. Built once from this constant only — nothing here
+   ever comes from anything a visitor typed. Each part is a <g data-part="n">
+   in STEPS order; everything that moves is animated from css/flow.css. */
+const SCENE = (function () {
+  const rep = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
 
-  // A stick: board, four chips, an off-centre notch and contact teeth.
-  ram: '<path d="M3 14h58v17H3z"/>' +
-       '<rect x="8" y="18" width="10" height="8"/><rect x="21" y="18" width="10" height="8"/>' +
-       '<rect x="34" y="18" width="10" height="8"/><rect x="47" y="18" width="8" height="8"/>' +
-       '<path d="M25 31v3M28 31v3"/>' +
-       '<path d="M7 31v4M12 31v4M17 31v4M34 31v4M39 31v4M44 31v4M49 31v4M54 31v4"/>',
+  // A fan at 0,0. Seven swept blades in their own group, which is what spins.
+  const fan = (x, y, r) => `<g transform="translate(${x} ${y}) scale(${r / 50})">
+      <circle r="50" class="m-well"/>
+      <g class="m-spin">${rep(7, i => `<path class="m-blade" transform="rotate(${i * 360 / 7})"
+        d="M5-9C10-26 6-38-6-45C10-47 26-38 27-22C27-12 17-6 7-4Z"/>`)}</g>
+      <circle r="11" class="m-hub"/><circle r="4" class="m-hubDot"/>
+    </g>`;
 
-  // Square die under a heat spreader, pins out all four sides, corner mark.
-  cpu: '<rect x="18" y="8" width="28" height="28" rx="2"/>' +
-       '<rect x="24.5" y="14.5" width="15" height="15" rx="1"/>' +
-       '<path d="M21 11.5h2.5"/>' +
-       '<path d="M18 15h-6M18 22h-6M18 29h-6M46 15h6M46 22h6M46 29h6"/>' +
-       '<path d="M25 8V2M32 8V2M39 8V2M25 36v6M32 36v6M39 36v6"/>',
+  const trace = (i, d) => `<g class="m-trace" data-trace="${i}">
+      <path class="m-wire" d="${d}"/><path class="m-live" d="${d}" pathLength="100"/>
+      <path class="m-pulse" d="${d}" pathLength="100"/></g>`;
 
-  // A card seen face-on: bracket at the left, long board, two fans.
-  gpu: '<path d="M14 11h47v25H14z"/>' +
-       '<circle cx="28" cy="23.5" r="6.5"/><circle cx="47" cy="23.5" r="6.5"/>' +
-       '<path d="M14 6v35"/><path d="M6 13h8M6 19h8"/>',
+  return `<svg class="flow__scene" viewBox="0 0 800 590" aria-hidden="true">
+    <defs>
+      <linearGradient id="mCase" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#23261f"/><stop offset="1" stop-color="#12140f"/></linearGradient>
+      <linearGradient id="mBoard" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#1d4a3c"/><stop offset="1" stop-color="#12302a"/></linearGradient>
+      <linearGradient id="mCard" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#3a3d63"/><stop offset="1" stop-color="#262846"/></linearGradient>
+      <linearGradient id="mGold" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#ffe2a0"/><stop offset="1" stop-color="#e79f2e"/></linearGradient>
+      <clipPath id="mView"><rect x="566" y="302" width="142" height="78" rx="8"/></clipPath>
+    </defs>
 
-  // Square frame, hub, four swept blades.
-  fan: '<rect x="12" y="4" width="40" height="40" rx="4"/>' +
-       '<circle cx="32" cy="24" r="5.5"/>' +
-       '<path d="M32 18.5c0-7 3-11 9-11.5 1 6-2 10.5-9 11.5z"/>' +
-       '<path d="M37.5 24c7 0 11 3 11.5 9-6 1-10.5-2-11.5-9z"/>' +
-       '<path d="M32 29.5c0 7-3 11-9 11.5-1-6 2-10.5 9-11.5z"/>' +
-       '<path d="M26.5 24c-7 0-11-3-11.5-9 6-1 10.5 2 11.5 9z"/>',
+    <rect x="6" y="6" width="788" height="578" rx="30" fill="url(#mCase)" class="m-case"/>
+    <rect x="190" y="36" width="574" height="384" rx="18" fill="url(#mBoard)"/>
+    <g class="m-print">
+      <path d="M210 70h26l14 14M210 92h18l22 22M210 114h12l28 28M440 60v-8h52M440 270h44l12-12M736 60v56M724 60v40M712 60v24M212 262h40M212 250h20"/>
+      <circle cx="210" cy="56" r="6"/><circle cx="744" cy="56" r="6"/><circle cx="210" cy="402" r="6"/><circle cx="744" cy="402" r="6"/>
+    </g>
 
-  // A 2.5" drive: body, label panel, connector block, screw points.
-  ssd: '<rect x="5" y="10" width="54" height="28" rx="2.5"/>' +
-       '<rect x="11" y="15" width="30" height="18" rx="1"/>' +
-       '<path d="M50 17v14"/><path d="M46 19h4M46 23h4M46 27h4"/>' +
-       '<circle cx="8.5" cy="13.5" r="1"/><circle cx="8.5" cy="34.5" r="1"/>'
-};
+    ${trace(1, 'M230 456V430H742V160H684')}
+    ${trace(2, 'M514 160H440')}
+    ${trace(3, 'M345 250V288')}
+    ${trace(4, 'M224 340H172')}
+    ${trace(5, 'M101 424V441H547V462')}
+
+    <g class="m-part" data-part="0">
+      <rect class="m-hit" x="30" y="450" width="276" height="116" rx="18"/>
+      <rect class="m-body" x="36" y="456" width="264" height="104" rx="14" fill="#33362d"/>
+      ${fan(96, 508, 40)}
+      <rect x="156" y="476" width="124" height="34" rx="8" fill="#1b1d17"/>
+      <path class="m-volt" d="M164 493h22l7-11 11 22 10-17 6 6h52"/>
+      <g fill="#1b1d17">${rep(6, i => `<rect x="${156 + i * 15}" y="524" width="7" height="20" rx="3.5"/>`)}</g>
+      <circle class="m-led" cx="270" cy="534" r="7"/>
+    </g>
+
+    <g class="m-part" data-part="1">
+      <rect class="m-hit" x="508" y="58" width="180" height="206" rx="16"/>
+      ${rep(4, i => `<g class="m-stick" style="--i:${i}">
+        <rect class="m-body" x="${518 + i * 42}" y="66" width="30" height="190" rx="7" fill="#efe5cf"/>
+        <rect class="m-glow" x="${518 + i * 42}" y="66" width="30" height="16" rx="7"/>
+        ${rep(5, k => `<rect class="m-chip" style="--k:${k}" x="${524 + i * 42}" y="${92 + k * 31}" width="18" height="22" rx="4"/>`)}
+      </g>`)}
+    </g>
+
+    <g class="m-part" data-part="2">
+      <rect class="m-hit" x="250" y="66" width="190" height="190" rx="22"/>
+      <g class="m-pins">${rep(8, i => `<path d="M${282 + i * 18} 76v-10M${282 + i * 18} 244v10M261 ${97 + i * 18}h-10M429 ${97 + i * 18}h10"/>`)}</g>
+      <rect class="m-body" x="261" y="76" width="168" height="168" rx="16" fill="#2a2c25"/>
+      <rect x="279" y="94" width="132" height="132" rx="14" fill="url(#mGold)"/>
+      <circle class="m-ring" cx="345" cy="160" r="34"/><circle class="m-ring m-ring--b" cx="345" cy="160" r="34"/>
+      <g class="m-idea">
+        <path d="M345 128c-17 0-29 12-29 28 0 11 6 17 11 23 3 4 4 6 4 10h28c0-4 1-6 4-10 5-6 11-12 11-23 0-16-12-28-29-28z" fill="#2a2208"/>
+        <path d="M333 196h24M337 203h16" stroke="#2a2208" stroke-width="5" stroke-linecap="round"/>
+        <path class="m-filament" d="M336 160l6 8 6-10 6 8" />
+      </g>
+    </g>
+
+    <g class="m-part" data-part="3">
+      <rect class="m-hit" x="222" y="282" width="506" height="118" rx="20"/>
+      <rect class="m-body" x="230" y="288" width="490" height="106" rx="16" fill="url(#mCard)"/>
+      <rect class="m-strip" x="250" y="384" width="300" height="4" rx="2"/>
+      ${fan(288, 338, 38)}${fan(376, 338, 38)}
+      <g fill="#1c1e36">${rep(5, i => `<rect x="${430 + i * 21}" y="312" width="9" height="54" rx="4.5"/>`)}</g>
+      <g clip-path="url(#mView)">
+        <rect x="566" y="302" width="142" height="78" fill="#0e1024"/>
+        <circle class="m-shape m-shape--a" cx="668" cy="330" r="17"/>
+        <path class="m-shape m-shape--b" d="M566 380l38-44 26 28 18-18 34 34z"/>
+        <rect class="m-shape m-shape--c" x="578" y="314" width="48" height="8" rx="4"/>
+        <path class="m-cursor" d="M0 0l0 19 5-5 4 8 4-2-4-8h7z"/>
+      </g>
+    </g>
+
+    <g class="m-part" data-part="4">
+      <rect class="m-hit" x="30" y="36" width="142" height="388" rx="24"/>
+      <rect class="m-body" x="36" y="42" width="130" height="376" rx="20" fill="#2b2e26"/>
+      ${fan(101, 118, 52)}${fan(101, 230, 52)}${fan(101, 342, 52)}
+      <g class="m-air">${rep(3, i => `<path style="--i:${i}" d="M150 ${92 + i * 112}c14-8 22 8 36 0M150 ${112 + i * 112}c14-8 22 8 36 0M150 ${132 + i * 112}c14-8 22 8 36 0"/>`)}</g>
+    </g>
+
+    <g class="m-part" data-part="5">
+      <rect class="m-hit" x="326" y="456" width="444" height="110" rx="18"/>
+      <rect class="m-body" x="332" y="462" width="432" height="98" rx="14" fill="#ff7a3d"/>
+      <path d="M352 478h52l10 11h46a8 8 0 0 1 8 8v38a8 8 0 0 1-8 8H360a8 8 0 0 1-8-8z" fill="#7d2c07"/>
+      <path class="m-file" d="M352 504h116v31a8 8 0 0 1-8 8H360a8 8 0 0 1-8-8z" fill="#fff3d6"/>
+      ${rep(10, i => `<rect class="m-cell" style="--i:${i}" x="${492 + i * 18.4}" y="488" width="13" height="46" rx="4"/>`)}
+      <circle class="m-done" cx="718" cy="511" r="24"/><path class="m-tick" d="M707 512l8 8 15-17" pathLength="100"/>
+    </g>
+  </svg>`;
+})();
 
 (function () {
   'use strict';
 
+  const BEAT = 5200;       // ms each step holds while the machine walks itself
+  const calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const el = (s) => document.querySelector(s);
 
-  let root, boardEl;
-  let cards = [];
-  let at = -1;             // which step is lit; -1 is the resting diagram
-
-  function svg(mark){
-    return `<svg viewBox="0 0 64 48" fill="none" stroke="currentColor"
-                 stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
-                 aria-hidden="true">${PARTS[mark] || ''}</svg>`;
-  }
+  let root, sceneEl, listEl;
+  let rows = [], parts = [], traces = [];
+  let at = 0;
+  let timer = 0;
 
   function boot(){
     root    = el('#flow');
-    boardEl = el('#flowBoard');
+    sceneEl = el('#flowScene');
+    listEl  = el('#flowSteps');
+    root.querySelectorAll('[data-flow-close]').forEach(b => b.addEventListener('click', closeFlow));
 
-    root.querySelectorAll('[data-flow-close]').forEach(b =>
-      b.addEventListener('click', closeFlow));
+    sceneEl.innerHTML = SCENE;
+    parts  = [...sceneEl.querySelectorAll('[data-part]')];
+    traces = [...sceneEl.querySelectorAll('[data-trace]')];
+    // The parts are a pointer shortcut only; the list is the accessible way in.
+    parts.forEach((p, i) => {
+      p.addEventListener('pointerenter', () => { stop(); light(i); });
+      p.addEventListener('click',        () => { stop(); light(i); });
+    });
 
-    buildBoard();
-  }
-
-  // Every part carries its own text, hidden until it is the live one. Held
-  // inside the card rather than in one shared panel so the writing arrives
-  // where the eye already is, and so nothing on the board moves when it
-  // appears — css/flow.css takes it out of flow and floats it clear of the
-  // diagram entirely.
-  function buildBoard(){
-    boardEl.textContent = '';
-    cards = STEPS.map((s, i) => {
+    listEl.textContent = '';
+    rows = STEPS.map((s, i) => {
+      const li = document.createElement('li');
+      li.className = 'flow__row';
       const b = document.createElement('button');
       b.type = 'button';
-      b.className = 'flow__step';
-      b.setAttribute('aria-label', `Step ${i + 1}: ${s.step} — ${s.full}`);
-
-      // The part itself lives in its own wrapper because THAT is what grows
-      // on hover. Scaling the button instead would take the traces with it —
-      // they are its pseudo-elements — and a trace stretched past the gap
-      // pokes into the part it is pointing at. The writing stays outside the
-      // wrapper too, so it arrives at a steady size instead of swelling.
-      const body = document.createElement('span');
-      body.className = 'flow__body';
-
-      const tag = document.createElement('span');
-      tag.className = 'flow__tag';
-      tag.textContent = `${String(i + 1).padStart(2, '0')} · ${s.part}`;
-
-      const art = document.createElement('span');
-      art.className = 'flow__art';
-      art.innerHTML = svg(s.icon);
-
-      const step = document.createElement('span');
-      step.className = 'flow__stepName';
-      step.textContent = s.step;
-
-      body.append(tag, art, step);
-
-      const info = document.createElement('span');
-      info.className = 'flow__info';
-
-      const role = document.createElement('span');
-      role.className = 'flow__role';
-      role.textContent = s.role;
-
-      const desc = document.createElement('span');
-      desc.className = 'flow__desc';
-      desc.textContent = s.desc;
-
-      // `full` (the part's spelled-out name) is deliberately NOT shown: the
-      // drawing plus "01 · PSU" under it already says which part this is,
-      // and every line here costs the diagram vertical room the hover text
-      // has to float into. It stays in STEPS for the aria label.
-      info.append(role, desc);
-
-      if (s.spec){
-        const spec = document.createElement('span');
-        spec.className = 'flow__spec';
-        spec.textContent = s.spec;
-        info.appendChild(spec);
-      }
-
-      b.append(body, info);
-
-      // Pointer drives it; focus mirrors it for the keyboard, and click is
-      // what a touch screen has instead of a hover.
-      b.addEventListener('pointerenter', () => light(i));
-      b.addEventListener('focus',        () => light(i));
-      b.addEventListener('click',        () => light(i));
-      b.addEventListener('pointerleave', () => { if (at === i) light(-1); });
-      b.addEventListener('blur',         () => { if (at === i) light(-1); });
-
-      boardEl.appendChild(b);
-      return b;
+      b.className = 'flow__pick';
+      b.setAttribute('aria-controls', 'flowDesc' + i);
+      const n = document.createElement('span');  n.className = 'flow__num';  n.textContent = i + 1;
+      const t = document.createElement('span');  t.className = 'flow__name'; t.textContent = s.step;
+      const p = document.createElement('span');  p.className = 'flow__part'; p.textContent = s.part;
+      b.append(n, t, p);
+      const w = document.createElement('div');   w.className = 'flow__fold'; w.id = 'flowDesc' + i;
+      const d = document.createElement('p');     d.className = 'flow__desc'; d.textContent = s.desc;
+      w.appendChild(d);
+      li.append(b, w);
+      b.addEventListener('click', () => { stop(); light(i); });
+      b.addEventListener('focus', () => { if (b.matches(':focus-visible')){ stop(); light(i); } });
+      listEl.appendChild(li);
+      return li;
     });
   }
 
-  // `is-done` marks every card BEFORE the live one. The trace drawn off each
-  // card's right/left/bottom edge belongs to the hop LEAVING that card, so
-  // lighting the done ones fills the path in exactly as far along as the part
-  // under the cursor. At rest (-1) nothing is lit and it reads as a diagram.
+  // `is-done` is every part the current has already been through; the trace
+  // INTO the live part carries the moving pulse.
   function light(i){
     at = i;
-    cards.forEach((c, n) => {
-      c.classList.toggle('is-on', n === i);
-      c.classList.toggle('is-done', i >= 0 && n < i);
-    });
+    const mark = (n, node) => {
+      node.classList.toggle('is-on', n === i);
+      node.classList.toggle('is-done', n < i);
+    };
+    rows.forEach((r, n) => { mark(n, r); r.firstChild.setAttribute('aria-expanded', String(n === i)); });
+    parts.forEach((p, n) => mark(n, p));
+    traces.forEach(t => mark(+t.dataset.trace, t));
   }
 
-  // Lights the next part itself rather than leaving it to the focus handler:
-  // calling focus() on the element that ALREADY has focus fires no event at
-  // all, so a board reopened with a part still focused would never light
-  // anything again. Setting it here first also means the blur that follows
-  // sees `at` already moved on and so does not clear it.
+  function stop(){ clearInterval(timer); timer = 0; if (root) root.classList.remove('is-auto'); }
+  function play(){
+    stop();
+    if (calm) return;
+    root.classList.add('is-auto');
+    timer = setInterval(() => light((at + 1) % STEPS.length), BEAT);
+  }
+
+  // Lights the step itself rather than leaving it to the focus handler:
+  // focus() on the element that already has it fires no event at all.
   function walk(dir){
-    const next = at < 0
-      ? (dir > 0 ? 0 : STEPS.length - 1)          // from rest, enter at either end
-      : (at + dir + STEPS.length) % STEPS.length;
-    light(next);
-    cards[next].focus();
+    stop();
+    light((at + dir + STEPS.length) % STEPS.length);
+    rows[at].firstChild.focus();
   }
 
   /* ---- open / close ------------------------------------------- */
 
-  // Same close dance as the shelf and the contact card: onFlowClose calls back
-  // into deselect(), which calls closeFlow() again, so a flag breaks the loop.
+  // onFlowClose calls back into deselect(), which calls closeFlow() again, so
+  // a flag breaks the loop.
   let closing = false;
   let closeTimer = 0;
 
   window.openFlow = function (){
     if (!root) boot();
-
-    // Cancel a fade-out still in progress. Without this, reopening inside
-    // the 320ms leaves `closing` true — so isFlowOpen() reads false, app.js
-    // hands the arrow keys back to the desk, and the board sits there
-    // ignoring the keyboard until the old timer happens to fire.
+    // Cancel a fade-out still in progress, or reopening inside it leaves
+    // `closing` true and app.js hands the arrow keys back to the desk.
     clearTimeout(closeTimer);
     closing = false;
-
-    // Drop focus a part may still be holding from last time, or the board
-    // reopens looking unlit while the browser still thinks that part is
-    // focused — and the first arrow press would then be swallowed as a
-    // no-op focus() on the element that already has it.
     if (root.contains(document.activeElement)) document.activeElement.blur();
-
-    light(-1);               // always opens as the plain diagram, nothing lit
+    light(0);
     root.hidden = false;
     requestAnimationFrame(() => root.classList.add('is-open'));
+    play();
   };
 
   window.closeFlow = function (){
     if (!root || root.hidden || closing) return;
     closing = true;
+    stop();
     root.classList.remove('is-open');
     closeTimer = setTimeout(() => {
       if (!root.classList.contains('is-open')) root.hidden = true;

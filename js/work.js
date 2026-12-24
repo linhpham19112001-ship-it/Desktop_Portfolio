@@ -612,9 +612,7 @@ const WORK = [
       // DEMO: a low-res reference (272px wide, from ref gird/) standing in
       // for the real landing image, so the layout can be judged now. Drop
       // `ext` and replace with 01.webp at ~1600px wide when the real one exists.
-      { name: 'FSEL (Five-Star E-Learning)', slug: 'fsel', shots: 1, file: 'assets/work/visual/fsel/1a.webp',
-        // Too tall for one WebP (16,383px): two parts, 32 extra rows each side of the cut.
-        parts: ['assets/work/visual/fsel/1a.webp', 'assets/work/visual/fsel/1b.webp'],
+      { name: 'FSEL (Five-Star E-Learning)', slug: 'fsel', shots: 1, file: 'assets/work/visual/fsel/1.jpg',
         // DEMO values (invented) — replace with the real dates and words.
         time:  { from: '2024-03', to: '2024-06' },
         meta:  [ { label: 'Role', value: 'Brand & visual designer' },
@@ -631,7 +629,7 @@ const WORK = [
         meta:  [ { label: 'Role', value: 'Visual designer' }, { label: 'Type', value: 'Social campaign' } ],
         tools: ['photoshop', 'figma'],
         desc:  'Demo description — two short sentences about what the brief was and what you made. Replace with the real story of this project.' },
-      { name: 'Menso x 8Digit', slug: 'menso', shots: 1, file: DEMO_LANDING[3],
+      { name: 'Menso x 8Digit', slug: 'menso', shots: 1, file: 'assets/work/visual/menso/1.jpg',
         time:  { from: '2023-08', to: '2023-11' },
         meta:  [ { label: 'Role', value: 'Visual designer' }, { label: 'Type', value: 'Key visual' } ],
         tools: ['photoshop'],
@@ -706,7 +704,14 @@ const WORK = [
       { name: 'FSA Light finding light', slug: 'fsa-series-hoat-hinh',
         meta:  [ { label: 'Client', value: 'First Support Australia' }, { label: 'Type', value: 'Animated social series' } ],
         desc:  'An animated social series for First Support Australia, an NDIS disability support provider.',
-        media: [ { ig: 'https://www.instagram.com/p/DS13IQiDTfg/' } ] },
+        media: [ { video: 'assets/work/motion/fsa-series-hoat-hinh/ep1.mp4', poster: 'assets/work/motion/fsa-series-hoat-hinh/ep1.webp', ratio: '720/960' },
+                 { video: 'assets/work/motion/fsa-series-hoat-hinh/ep2.mp4', poster: 'assets/work/motion/fsa-series-hoat-hinh/ep2.webp', ratio: '720/900' },
+                 { video: 'assets/work/motion/fsa-series-hoat-hinh/ep3.mp4', poster: 'assets/work/motion/fsa-series-hoat-hinh/ep3.webp', ratio: '720/900' },
+                 { video: 'assets/work/motion/fsa-series-hoat-hinh/ep4.mp4', poster: 'assets/work/motion/fsa-series-hoat-hinh/ep4.webp', ratio: '720/900' },
+                 { video: 'assets/work/motion/fsa-series-hoat-hinh/ep5.mp4', poster: 'assets/work/motion/fsa-series-hoat-hinh/ep5.webp', ratio: '720/900' },
+                 { video: 'assets/work/motion/fsa-series-hoat-hinh/ep6.mp4', poster: 'assets/work/motion/fsa-series-hoat-hinh/ep6.webp', ratio: '720/900' } ],
+        rows: [[0, 1, 2], [3, 4, 5]],
+        links: [ { label: 'Watch on Instagram', url: 'https://www.instagram.com/p/DS13IQiDTfg/' } ] },
       { name: 'Parro.mood19', slug: 'parro-mood',
         media: [ { video: 'assets/work/motion/parro-mood/name-tag.mp4', ratio: '4732/1200' },
                  { video: 'assets/work/motion/parro-mood/patalk.mp4', ratio: '1200/400' },
@@ -733,6 +738,7 @@ const WORK = [
         meta:  [ { label: 'Role', value: '3D artist & animator' }, { label: 'Type', value: 'Academic & personal' } ],
         tools: ['blender'],
         desc:  'Modelling, texturing, lighting, animation and rendering end to end, with realistic light, balanced composition and expressive movement.',
+        media: [ { yt: 'DSMkJYqIRlY', title: '3D Animation Portfolio', embed: true } ],
         links: [ { label: 'Watch on YouTube', url: 'https://www.youtube.com/watch?v=DSMkJYqIRlY' } ] },
       { name: '3D Modeling', slug: '3d-modeling',
         meta: [
@@ -778,9 +784,6 @@ const WORK = [
       { name: 'FSEL Launching event', slug: 'fsel-launching', shots: 1, file: 'assets/work/posm/fsel-launching/1.jpg',
         time:  { from: '2024', to: '2024' },
         desc:  'The launch of FSEL’s online language-learning platform. One key visual carried across stage backdrops, print, standees, vouchers, digital banners and motion.' },
-      { name: 'Hanoi x FSEL', slug: 'hanoi-x-fsel', shots: 1, file: 'assets/work/posm/hanoi-x-fsel/1.jpg',
-        time:  { from: '2024', to: '2024' },
-        desc:  'The key visual for an event between Hanoi’s Department of Education and FSEL: Hanoi landmarks redrawn in flat style, in FSEL’s blue.' },
       { name: 'LITE Megazine', slug: 'lite-megazine', shots: 1, file: 'assets/work/posm/lite-megazine/1.jpg',
         time:  { from: '2022', to: '2022' },
         links: [ { label: 'Read the flipbook', url: 'https://online.fliphtml5.com/elsbm/joqe/' } ],
@@ -1012,6 +1015,8 @@ const TOOL_ICONS = {
     closing = true;
     closeLightbox();
     if (window.swarmStop) window.swarmStop();
+    // A YouTube player would go on sounding behind the closed sheet.
+    gridEl.querySelectorAll('.work__media--player').forEach(p => p.remove());
     root.classList.remove('is-open');
     setTimeout(() => {
       if (!root.classList.contains('is-open')) root.hidden = true;
@@ -1253,7 +1258,7 @@ const TOOL_ICONS = {
     setTools(null);
     setDesc(null);
     gridEl.textContent = '';
-    gridEl.classList.remove('work__grid--board');
+    gridEl.classList.remove('work__grid--board', 'work__grid--screen');
     gridEl.style.aspectRatio = '';
     const img = document.createElement('img');
     img.className = 'work__intro';
@@ -1314,9 +1319,11 @@ const TOOL_ICONS = {
   const CYCLE_LEN = 6;
 
   /* ---- motion reel ---------------------------------------------
-     `media` entries: { video, ratio } muted looping clips that only play
+     `media` entries: { video, ratio, poster? } muted looping clips that only play
      while on screen; { img, ratio } stills; { yt, title } a YouTube
-     thumbnail that opens the video; { ig } an Instagram post embed.
+     thumbnail that opens the video, or with `embed: true` the video itself,
+     running muted on a loop like a gif (alone in a project: full pane);
+     { ig } an Instagram post embed.
      Laid out in justified rows: every piece in a row shares one height and
      the row fills the pane, so nothing is oversized and nothing leaves a hole.
      `rows` (index lists) groups pieces by hand; without it rows are packed
@@ -1351,6 +1358,21 @@ const TOOL_ICONS = {
         el.querySelector('.work__mediaTitle').textContent = t.title || '';
         if (t.facts) t.facts.forEach(f => { const li = document.createElement('li'); li.textContent = f; el.querySelector('.work__mediaFacts').appendChild(li); });
         if (t.desc) el.querySelector('.work__mediaDesc').textContent = t.desc;
+      } else if (m.yt && m.embed){
+        el = document.createElement('div');
+        el.className = 'work__media work__media--player';
+        const fr = document.createElement('iframe');
+        // Behaves like a gif: starts itself, muted, loops, no controls. With
+        // reduced motion it waits as a normal player instead.
+        const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        fr.src = 'https://www.youtube-nocookie.com/embed/' + m.yt + '?rel=0&playsinline=1' +
+          (still ? '' : '&autoplay=1&mute=1&loop=1&playlist=' + m.yt + '&controls=0&disablekb=1&iv_load_policy=3');
+        if (!still) el.classList.add('is-auto');
+        fr.title = m.title || 'YouTube video';
+        fr.allow = 'autoplay; fullscreen; picture-in-picture; encrypted-media';
+        fr.allowFullscreen = true;
+        fr.referrerPolicy = 'strict-origin-when-cross-origin';   // YouTube refuses to play without one
+        el.appendChild(fr);
       } else if (m.yt){
         el = document.createElement('a');
         el.className = 'work__media work__media--yt';
@@ -1384,8 +1406,9 @@ const TOOL_ICONS = {
           const v = document.createElement('video');
           v.muted = true; v.loop = true; v.playsInline = true;
           v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
-          v.preload = 'metadata';
-          v.src = m.video + '#t=0.1';
+          // With a poster nothing is fetched until the clip is on screen.
+          if (m.poster){ v.poster = m.poster; v.preload = 'none'; v.src = m.video; }
+          else { v.preload = 'metadata'; v.src = m.video + '#t=0.1'; }
           el.appendChild(v);
           if (reelObserver) reelObserver.observe(v); else v.autoplay = true;
         } else {
@@ -1436,7 +1459,7 @@ const TOOL_ICONS = {
     // Drop a Branding board's fixed ratio before anything else: the early
     // returns below (AI flow, empty shelf) would otherwise inherit it and
     // squeeze into a tall narrow box after Branding was opened.
-    gridEl.classList.remove('work__grid--board');
+    gridEl.classList.remove('work__grid--board', 'work__grid--screen');
     gridEl.style.aspectRatio = '';
     gridEl.style.removeProperty('background');
     gridEl.style.removeProperty('--tile-r');
@@ -1456,6 +1479,8 @@ const TOOL_ICONS = {
     const reelOwner = isFlat(current) ? current : current.projects[project];
     if (reelOwner && reelOwner.media){
       gridEl.classList.add('work__grid--reel');
+      // A lone player takes the whole pane, edge to edge.
+      if (reelOwner.media.length === 1 && reelOwner.media[0].embed) gridEl.classList.add('work__grid--screen');
       buildReel(reelOwner.media, reelOwner.rows);
       return;
     }

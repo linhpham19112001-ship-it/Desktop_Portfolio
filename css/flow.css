@@ -1,22 +1,14 @@
 /* ============================================================
-   Workflow — the diagram the PC case opens.
-
-   Deliberately NOT a panel. Everything else on this desk that
-   opens is a sheet of dark glass with an edge round it; this
-   one is a bare diagram sitting straight on the blurred desk,
-   because a schematic with a frame drawn round it stops being
-   a schematic and starts being a slide. The backdrop blurs
-   harder than the other overlays for the same reason: with no
-   sheet to hold the writing off the artwork, the desk behind
-   has to fall further back on its own.
+   Workflow — the inside of the PC case (js/flow.js).
+   Left: the steps as a list, the live one opened. Right: the
+   machine, drawn as one SVG; the live part powers on and the
+   current runs to it. No sheet round it: the case itself is the
+   object, sitting straight on the blurred desk.
    ============================================================ */
 
 .flow{
-  position: fixed;
-  inset: 0;
-  z-index: 1400;
+  position: fixed; inset: 0; z-index: 1400;
   display: grid;
-  place-items: center;
   overflow-y: auto;
   opacity: 0;
   transition: opacity .3s var(--ease);
@@ -25,369 +17,212 @@
 .flow.is-open{ opacity: 1; }
 .flow[hidden]{ display: none; }
 
-/* Fixed, not absolute: the stage scrolls on a short screen and the
-   backdrop must stay put underneath it rather than scroll away. */
+/* Fixed, not absolute: the stage may scroll on a short screen. */
 .flow__backdrop{
-  position: fixed;
-  inset: 0;
-  background: rgba(6,8,5,.84);
-  backdrop-filter: blur(14px) saturate(.9);
-  -webkit-backdrop-filter: blur(14px) saturate(.9);
+  position: fixed; inset: 0;
+  background: rgba(8,10,7,.88);
+  backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
 }
 
 .flow__close{
-  position: fixed;
-  top: 1.1rem; right: 1.3rem;
-  z-index: 2;
-  width: 2.4rem; height: 2.4rem;
+  position: fixed; top: 1.1rem; right: 1.3rem; z-index: 2;
+  width: 2.75rem; height: 2.75rem;
   display: grid; place-items: center;
-  font-size: 1.5rem;
-  line-height: 1;
+  font-size: 1.5rem; line-height: 1;
   color: var(--ink-dim);
-  background: none;
-  border: 0;
-  border-radius: 50%;
+  background: none; border: 0; border-radius: 50%;
   cursor: pointer;
   transition: color .2s, background .2s;
 }
 .flow__close:hover{ color: var(--ink); background: rgba(255,233,176,.1); }
 
-/* `margin: auto` rather than relying on place-items alone — once the
-   diagram is taller than the window, centred grid items get clipped at
-   the TOP and the first row becomes unreachable. auto margins collapse
-   correctly instead and leave the whole thing scrollable. */
+/* margin:auto rather than place-items: taller than the window, a centred
+   grid item is clipped at the top; auto margins leave it scrollable. */
 .flow__stage{
   position: relative;
   margin: auto;
-  width: min(1040px, 100%);
-  padding: clamp(1.6rem, 4vh, 3rem) clamp(1.2rem, 4vw, 3rem);
-  transform: translateY(10px);
-  transition: transform .34s var(--ease);
+  width: min(1500px, 100%);
+  padding: clamp(1rem, 4vh, 3rem) clamp(1.4rem, 5vw, 5rem);
+  display: grid;
+  grid-template-columns: minmax(17rem, 25rem) minmax(0, 1fr);
+  gap: clamp(1.6rem, 4.5vw, 4.5rem);
+  align-items: center;
 }
-.flow.is-open .flow__stage{ transform: none; }
 
-/* ---- header ------------------------------------------------- */
-
+/* ---- the words ---------------------------------------------- */
 
 .flow__title{
-  margin: 0 0 .35rem;
-  font-size: clamp(1.3rem, 2.2vw, 1.65rem);
-  font-weight: 500;
-  letter-spacing: -.015em;
-  line-height: 1.1;
+  margin: 0;
+  font-size: clamp(1.7rem, 3vw, 2.7rem);
+  font-weight: 600; letter-spacing: -.02em; line-height: 1.12;
+  color: var(--ink);
+  text-wrap: balance;
 }
-
-/* The bottom margin here is not decoration — it is the room the top row's
-   writing floats up into. Shrink it and the writing lands on the header.
-
-   The floor is in rem, not vh, and that is the whole point: the writing is
-   four lines of text and stays about 125px tall whatever the window does,
-   so a purely vh-based reserve shrinks exactly when it is needed most and
-   the header gets landed on at 640px. vh only ever adds air on a tall
-   screen. What gives instead on a short one is the artwork — see
-   --art below. */
-.flow__head{
-  margin: 0 0 clamp(9.5rem, 21vh, 11rem);
-}
-
-/* The hint rides on the same line as the title rather than sitting under
-   it as its own paragraph. Two lines of header is two lines the hover
-   text cannot have, and on a short screen that is the difference between
-   the top row's writing clearing the header and landing on top of it. */
-.flow__hint{
-  font-size: .86rem;
-  font-weight: 400;
-  letter-spacing: 0;
+.flow__lead{
+  margin: .7rem 0 clamp(1rem, 3vh, 1.8rem);
+  font-size: 1rem; line-height: 1.55;
   color: var(--ink-dim);
 }
 
-/* ---- the board ---------------------------------------------
-   A serpentine, because a straight run of six would either be
-   unreadably small across a screen this wide or need scrolling
-   sideways: 01→02→03 along the top, down the right, then
-   04→05→06 back along the bottom.
+.flow__steps{ list-style: none; margin: 0; padding: 0; }
+.flow__row{ border-top: 1px solid rgba(255,233,176,.13); }
+.flow__row:last-child{ border-bottom: 1px solid rgba(255,233,176,.13); }
 
-   The DOM stays in plain 1..6 order — flow.js never has to know
-   the shape. The reversal is done here by placing the second row
-   in descending columns, so the path doubles back the way a
-   trace on a board actually would.
-
-   The gaps are named because the traces are drawn INTO them and
-   have to match exactly; change one number rather than four.
-   ------------------------------------------------------------ */
-
-.flow__board{
-  --hop-x: 3.4rem;      /* column gap: the horizontal hops live here */
-  --hop-y: 3rem;        /* row gap: the turn at the end of row one   */
-
-  /* How far back from the end of a trace its chevron is anchored. A 7px
-     box rotated 45° puts its point ~4.95px out from its own centre, so
-     anchoring by the box's edge overshoots and the point crosses into the
-     part the trace is aiming at. 9.5px lands it just inside the gap:
-     3.5 (half the box) + 4.95 (the reach) + 1 of clearance. */
-  --tip: 9.5px;
-
-  /* The drawings are what gives on a short screen. The writing above and
-     below cannot shrink — it is a fixed number of lines — so on a 640px-tall
-     window the parts get smaller and everything still fits without the
-     diagram having to scroll. */
-  --art: clamp(3.6rem, 9vh, 5.2rem);
-
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  column-gap: var(--hop-x);
-  row-gap: var(--hop-y);
-
-  /* Matches the header's bottom margin: the room the bottom row's
-     writing floats down into. */
-  margin-bottom: clamp(9.5rem, 21vh, 11rem);
-}
-
-.flow__step:nth-child(4){ grid-column: 3; grid-row: 2; }
-.flow__step:nth-child(5){ grid-column: 2; grid-row: 2; }
-.flow__step:nth-child(6){ grid-column: 1; grid-row: 2; }
-
-/* No border, no fill, no padding box — the button is a hit area and an
-   anchor for the traces, nothing more. What you see is the drawing. */
-.flow__step{
-  position: relative;
-  display: block;
-  padding: 0;
-  border: 0;
-  background: none;
-  font: inherit;
-  cursor: pointer;
-}
-.flow__step:hover,
-.flow__step.is-on{ z-index: 6; }
-.flow__step:focus{ outline: none; }
-
-/* This is what grows. Not the button: the traces are the button's
-   pseudo-elements, and scaling them would push a trace past its gap and
-   into the part it points at. */
-.flow__body{
-  display: grid;
-  justify-items: center;
-  gap: .5rem;
-  color: var(--ink-dim);
-  transform-origin: 50% 50%;
-  transition: transform .3s cubic-bezier(.2,.7,.3,1), color .25s var(--ease);
-}
-.flow__step:hover .flow__body,
-.flow__step.is-on .flow__body{
-  transform: scale(1.12);
-  color: var(--accent);
-}
-.flow__step:focus-visible .flow__body{ color: var(--accent); }
-
-.flow__tag{
-  font: 700 10px/1 var(--mono);
-  letter-spacing: .16em;
-  text-transform: uppercase;
-  opacity: .75;
-}
-
-.flow__art{
-  display: block;
+.flow__pick{
   width: 100%;
-  max-width: var(--art, 5.2rem);
+  display: grid; grid-template-columns: 1.7rem 1fr auto; align-items: center; gap: .8rem;
+  padding: clamp(.45rem, 1.25vh, .75rem) 0;
+  background: none; border: 0; border-radius: .4rem;
+  font: inherit; text-align: left; color: var(--ink-dim);
+  cursor: pointer;
+  transition: color .2s;
 }
-.flow__art svg{ display: block; width: 100%; height: auto; }
-
-.flow__stepName{
-  font-size: .95rem;
-  font-weight: 600;
-  letter-spacing: -.01em;
-  color: var(--ink);
-  transition: color .25s var(--ease);
+.flow__pick:hover{ color: var(--ink); }
+.flow__pick:focus-visible{ outline: 2px solid var(--accent); outline-offset: 3px; }
+.flow__num{
+  width: 1.7rem; height: 1.7rem;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  font-size: .82rem; font-weight: 600; line-height: 1;
+  background: rgba(255,233,176,.1);
+  transition: background .3s, color .3s;
 }
-.flow__step:hover .flow__stepName,
-.flow__step.is-on .flow__stepName{ color: var(--ink); }
+.flow__name{ font-size: 1.1rem; font-weight: 600; letter-spacing: -.01em; }
+.flow__part{ font-size: .86rem; }
+.flow__row.is-done .flow__num{ background: rgba(255,194,75,.28); color: var(--accent-soft); }
+.flow__row.is-on .flow__pick{ color: var(--ink); }
+.flow__row.is-on .flow__num{ background: var(--accent); color: #1c1606; }
+.flow__row.is-on .flow__part{ color: var(--accent); }
 
-/* ---- the writing -------------------------------------------
-   Floated clear of the diagram rather than laid over it: the top
-   row's text rises into the gap under the header, the bottom
-   row's drops into the gap below the board. Nothing is ever
-   covered, so no plate or blur is needed behind the words — and
-   not needing one is what keeps this a diagram instead of six
-   little panels.
-
-   Taken out of flow so appearing costs the board no layout: the
-   parts do not shift when you point at one.
-   ------------------------------------------------------------ */
-
-.flow__info{
-  position: absolute;
-  left: 50%;
-  /* Wider than reading measure would normally want, on purpose: every
-     line saved here is vertical room the diagram gets to keep, and the
-     text is four short lines rather than a paragraph you settle into. */
-  width: min(36ch, 76vw);
-  display: grid;
-  gap: .3rem;
-  text-align: center;
-  opacity: 0;
-  visibility: hidden;
-  transform: translateX(-50%) translateY(5px);
-  transition: opacity .26s var(--ease), transform .26s var(--ease),
-              visibility 0s linear .26s;
-  pointer-events: none;
+/* 0fr → 1fr opens to the text's own height with nothing measured in js. */
+.flow__fold{
+  display: grid; grid-template-rows: 0fr;
+  opacity: 0; visibility: hidden;
+  transition: grid-template-rows .45s var(--ease), opacity .3s, visibility 0s .45s;
 }
-.flow__step:hover .flow__info,
-.flow__step.is-on .flow__info{
-  opacity: 1;
-  visibility: visible;
-  transform: translateX(-50%) translateY(0);
-  transition-delay: 0s;
+.flow__row.is-on .flow__fold{
+  grid-template-rows: 1fr; opacity: 1; visibility: visible;
+  transition-delay: 0s, .1s, 0s;
 }
-
-.flow__step:nth-child(-n+3) .flow__info{ bottom: calc(100% + 1.1rem); }
-.flow__step:nth-child(n+4)  .flow__info{ top:    calc(100% + 1.1rem); }
-
-.flow__role{
-  font-size: .9rem;
-  font-weight: 600;
-  letter-spacing: -.01em;
-  color: var(--ink);
-}
-
 .flow__desc{
-  font-size: .82rem;
-  line-height: 1.55;
-  color: var(--ink-dim);
+  overflow: hidden; min-height: 0;
+  margin: 0; padding-left: 2.5rem;
+  font-size: .98rem; line-height: 1.55; color: #cfc8b7;
+}
+.flow__desc::after{ content: ''; display: block; height: clamp(.6rem, 1.6vh, 1rem); }
+
+/* ---- the machine -------------------------------------------- */
+
+.flow__scene{
+  display: block; width: 100%; height: auto;
+  max-height: 82vh; max-height: 82dvh;
+  transform: translateY(16px) scale(.97);
+  transition: transform .7s var(--ease);
+}
+.flow.is-open .flow__scene{ transform: none; }
+
+.m-case{ stroke: rgba(255,233,176,.2); stroke-width: 1.5; }
+.m-print{ fill: none; stroke: #2f6b57; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Every part rests powered down and comes up in full when live. Opacity,
+   not filter: a filter would re-rasterise the spinning fans every frame. */
+.m-part{ cursor: pointer; opacity: .5; transition: opacity .5s; }
+.m-part:hover{ opacity: .8; }
+.m-part.is-done{ opacity: .78; }
+.m-part.is-on{ opacity: 1; }
+.m-hit{ fill: transparent; stroke: transparent; stroke-width: 3; transition: stroke .35s; }
+.m-part.is-on .m-hit{ stroke: var(--accent); }
+
+.m-wire, .m-live, .m-pulse{ fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.m-wire{ stroke: #59604d; stroke-width: 4; }
+.m-live{ stroke: #c98a24; stroke-width: 4; stroke-dasharray: 100; stroke-dashoffset: 100; opacity: 0; }
+.m-trace.is-done .m-live, .m-trace.is-on .m-live{ opacity: 1; stroke-dashoffset: 0; transition: stroke-dashoffset .9s var(--ease); }
+.m-pulse{ stroke: #fff3d6; stroke-width: 6; stroke-dasharray: 5 95; opacity: 0; }
+.m-trace.is-on .m-pulse{ opacity: 1; animation: mRun 1.5s linear infinite; }
+@keyframes mRun{ from{ stroke-dashoffset: 5; } to{ stroke-dashoffset: -95; } }
+
+/* fans: a part's own fans turn once the current has reached it */
+.m-well{ fill: #171912; }
+.m-blade{ fill: #6f7566; transition: fill .4s; }
+.m-hub{ fill: #2b2e26; } .m-hubDot{ fill: #8b9080; }
+.m-spin{ animation: mSpin 1.6s linear infinite; animation-play-state: paused; }
+.m-part.is-done .m-spin{ animation-play-state: running; animation-duration: 3.2s; }
+.m-part.is-on .m-spin{ animation-play-state: running; }
+@keyframes mSpin{ to{ transform: rotate(360deg); } }
+.m-part.is-on[data-part="0"] .m-blade{ fill: var(--accent); }
+.m-part.is-on[data-part="3"] .m-blade{ fill: #a9aef5; }
+.m-part.is-on[data-part="4"] .m-blade{ fill: #6fd3c4; }
+
+/* 1 power supply */
+.m-volt{ fill: none; stroke: #7dea8d; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 60 90; stroke-dashoffset: 0; }
+.is-on > .m-volt{ animation: mVolt 1.2s linear infinite; }
+@keyframes mVolt{ to{ stroke-dashoffset: -150; } }
+.m-led{ fill: #4b5144; } .is-on > .m-led, .is-done > .m-led{ fill: #7dea8d; }
+
+/* 2 memory: chips load one after another, then clear */
+.m-chip{ fill: #3a3b34; } .m-glow{ fill: #b9ab8c; }
+.is-on .m-glow{ fill: var(--accent); }
+.is-on .m-chip{ animation: mLoad 2.6s calc(var(--i) * .16s + var(--k) * .09s) infinite both; }
+@keyframes mLoad{ 0%, 8%{ fill: #3a3b34; } 22%, 68%{ fill: #ff7a3d; } 86%, 100%{ fill: #3a3b34; } }
+
+/* 3 processor: the idea lands */
+.m-pins{ stroke: #c79a45; stroke-width: 6; stroke-linecap: round; }
+.m-ring{ fill: none; stroke: #7a4f06; stroke-width: 3; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.is-on > .m-ring{ animation: mRing 2.2s ease-out infinite; }
+.is-on > .m-ring--b{ animation-delay: 1.1s; }
+@keyframes mRing{ from{ transform: scale(.9); opacity: .7; } to{ transform: scale(1.85); opacity: 0; } }
+.m-filament{ fill: none; stroke: #6d5a24; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.is-on .m-filament{ stroke: #ffe08a; animation: mBlink 2.2s infinite; }
+@keyframes mBlink{ 0%, 12%, 20%{ stroke: #6d5a24; } 16%, 26%, 100%{ stroke: #ffe08a; } }
+
+/* 4 graphics: a small layout being put together */
+.m-strip{ fill: #55598f; } .is-on > .m-strip{ fill: #a9aef5; }
+.m-shape--a{ fill: var(--accent); } .m-shape--b{ fill: #6fd3c4; } .m-shape--c{ fill: #fff3d6; }
+.is-on .m-shape--a{ animation: mA 4s var(--ease) infinite both; }
+.is-on .m-shape--b{ animation: mB 4s var(--ease) infinite both; }
+.is-on .m-shape--c{ animation: mC 4s var(--ease) infinite both; }
+@keyframes mA{ 0%{ transform: translate(-54px, 22px); } 40%, 100%{ transform: none; } }
+@keyframes mB{ 0%, 25%{ transform: translateY(46px); } 60%, 100%{ transform: none; } }
+@keyframes mC{ 0%, 50%{ transform: translateX(-66px); } 80%, 100%{ transform: none; } }
+.m-cursor{ fill: #fff; stroke: #0e1024; stroke-width: 1.5; transform: translate(676px, 346px); }
+.is-on .m-cursor{ animation: mCur 4s var(--ease) infinite both; }
+@keyframes mCur{ 0%{ transform: translate(616px, 354px); } 40%{ transform: translate(670px, 332px); } 60%{ transform: translate(622px, 360px); } 80%, 100%{ transform: translate(630px, 320px); } }
+
+/* 5 cooling: air leaves */
+.m-air{ fill: none; stroke: #6fd3c4; stroke-width: 4; stroke-linecap: round; opacity: 0; transition: opacity .3s; }
+.is-on > .m-air{ opacity: 1; }
+.is-on > .m-air path{ animation: mAir 1.5s calc(var(--i) * .2s) ease-out infinite both; }
+@keyframes mAir{ 0%{ transform: translateX(-10px); opacity: 0; } 40%{ opacity: 1; } 100%{ transform: translateX(16px); opacity: 0; } }
+
+/* 6 storage: written to disk, done */
+.m-cell{ fill: #b04310; } .m-done{ fill: #b04310; }
+.m-tick{ fill: none; stroke: #fff3d6; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 100; stroke-dashoffset: 100; }
+.is-on > .m-cell{ animation: mCell .35s calc(.4s + var(--i) * .14s) forwards; }
+@keyframes mCell{ to{ fill: #fff3d6; } }
+.is-on > .m-done{ animation: mDone .3s 2s forwards; }
+@keyframes mDone{ to{ fill: #1f7a4c; } }
+.is-on > .m-tick{ animation: mTick .45s 2.15s var(--ease) forwards; }
+@keyframes mTick{ to{ stroke-dashoffset: 0; } }
+
+/* ---- smaller windows ---------------------------------------- */
+
+@media (max-height: 640px) and (orientation: landscape){
+  .flow__lead{ display: none; }
+  .flow__title{ font-size: 1.35rem; margin-bottom: .6rem; }
+  .flow__pick{ padding: .3rem 0; }
+  .flow__name{ font-size: 1rem; }
+  .flow__desc{ font-size: .88rem; }
+}
+@media (max-width: 860px) and (orientation: landscape){ .flow__part{ display: none; } }
+@media (max-width: 860px) and (orientation: portrait){
+  .flow__stage{ grid-template-columns: 1fr; padding-top: 4rem; }
+  .flow__view{ order: -1; }
 }
 
-/* The spec line is the joke landing: PC-spec grammar, numbers about the
-   work. Mono and dim so it reads as a footnote on the part. */
-.flow__spec{
-  margin-top: .25rem;
-  font: 500 10px/1.5 var(--mono);
-  letter-spacing: .04em;
-  color: var(--ink-dim);
-  opacity: .75;
-}
-
-/* ---- the traces --------------------------------------------
-   Each part draws the hop LEAVING it — ::after is the line,
-   ::before the chevron at its far end. That is why `is-done`
-   (every part before the live one) is what lights them: the
-   path fills in exactly as far as the cursor has reached, and
-   the last part draws nothing because nothing leaves it.
-
-   They live in the grid gap rather than inside the button, so
-   they never take space from the drawing and never need a part
-   to know how wide its neighbour is.
-   ------------------------------------------------------------ */
-
-.flow__step::after,
-.flow__step::before{
-  content: '';
-  position: absolute;
-  pointer-events: none;
-  transition: background .3s var(--ease), border-color .3s var(--ease);
-}
-
-.flow__step::after{ background: var(--panel-line); }
-.flow__step::before{
-  width: 7px; height: 7px;
-  border-top: 2px solid var(--panel-line);
-  border-right: 2px solid var(--panel-line);
-}
-
-.flow__step.is-done::after{ background: var(--accent); }
-.flow__step.is-done::before{ border-color: var(--accent); }
-
-/* 01 02 — hops right, along the top row */
-.flow__step:nth-child(1)::after,
-.flow__step:nth-child(2)::after{
-  top: 50%; left: 100%;
-  width: var(--hop-x); height: 2px;
-  transform: translateY(-50%);
-}
-.flow__step:nth-child(1)::before,
-.flow__step:nth-child(2)::before{
-  top: 50%; left: calc(100% + var(--hop-x) - var(--tip));
-  transform: translateY(-50%) rotate(45deg);
-}
-
-/* 03 — the turn: straight down the right-hand column */
-.flow__step:nth-child(3)::after{
-  left: 50%; top: 100%;
-  width: 2px; height: var(--hop-y);
-  transform: translateX(-50%);
-}
-.flow__step:nth-child(3)::before{
-  left: 50%; top: calc(100% + var(--hop-y) - var(--tip));
-  transform: translateX(-50%) rotate(135deg);
-}
-
-/* 04 05 — hops back left, along the bottom row */
-.flow__step:nth-child(4)::after,
-.flow__step:nth-child(5)::after{
-  top: 50%; right: 100%;
-  width: var(--hop-x); height: 2px;
-  transform: translateY(-50%);
-}
-.flow__step:nth-child(4)::before,
-.flow__step:nth-child(5)::before{
-  top: 50%; right: calc(100% + var(--hop-x) - var(--tip));
-  transform: translateY(-50%) rotate(-135deg);
-}
-
-/* 06 — end of the path, nothing leaves it */
-.flow__step:nth-child(6)::after,
-.flow__step:nth-child(6)::before{ display: none; }
-
-/* ---- narrow screens -----------------------------------------
-   One column, every hop turned downward, and the writing back in
-   normal flow: a phone has no hover, so the text arrives on a tap
-   and pushing the parts below it down is the honest thing to do —
-   floating it would just cover the next part instead.
-
-   Every override here carries `:nth-child(n)` to reach the same
-   specificity as the `:nth-child(N)` rules above. Without it those
-   win outright, the sideways traces stay put, and they end up drawn
-   across the middle of a part that is now underneath rather than
-   beside.
-   ------------------------------------------------------------ */
-
-@media (max-width: 760px) and (orientation: portrait){
-  .flow__board{
-    --hop-y: 2.2rem;
-    grid-template-columns: 1fr;
-    margin-bottom: 2rem;
-  }
-  .flow__head{ margin-bottom: 2.5rem; }
-
-  .flow__step:nth-child(4),
-  .flow__step:nth-child(5),
-  .flow__step:nth-child(6){ grid-column: 1; grid-row: auto; }
-
-  .flow__step:nth-child(n)::after{
-    top: 100%; left: 50%; right: auto;
-    width: 2px; height: var(--hop-y);
-    transform: translateX(-50%);
-  }
-  .flow__step:nth-child(n)::before{
-    top: calc(100% + var(--hop-y) - var(--tip)); left: 50%; right: auto;
-    transform: translateX(-50%) rotate(135deg);
-  }
-  .flow__step:nth-child(6)::after,
-  .flow__step:nth-child(6)::before{ display: none; }
-
-  /* display, not opacity: hidden-but-present would hold its full height
-     open under every part and stretch the column to nothing but gaps. */
-  .flow__step:nth-child(n) .flow__info{
-    position: static;
-    display: none;
-    width: auto;
-    margin-top: .9rem;
-    transform: none;
-  }
-  .flow__step.is-on .flow__info{ display: grid; }
-
-  /* Nothing to grow into on a single column, and a scaled part would
-     collide with the trace running past it. */
-  .flow__step:hover .flow__body,
-  .flow__step.is-on .flow__body{ transform: none; }
+/* Still: the live part is lit and finished, nothing travels or turns. */
+@media (prefers-reduced-motion: reduce){
+  .flow *{ animation: none !important; transition: none !important; }
+  .is-on .m-chip{ fill: #ff7a3d; }
+  .is-on > .m-cell{ fill: #fff3d6; } .is-on > .m-done{ fill: #1f7a4c; } .is-on > .m-tick{ stroke-dashoffset: 0; }
+  .m-trace .m-pulse{ opacity: 0 !important; }
 }

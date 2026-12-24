@@ -234,23 +234,20 @@
   </div>
 </div>
 
-<!-- The workflow the PC case opens: six components wired as one signal
-     path, each standing for a stage of the work. Deliberately NOT a panel
-     — it is a bare diagram on the blurred desk, no sheet around it. The
-     parts are built by js/flow.js from its STEPS table; the serpentine,
-     the traces and the hover writing all live in css/flow.css. -->
-<div class="flow" id="flow" role="dialog" aria-modal="true" aria-labelledby="flowTitle" hidden>
+<!-- The workflow the PC case opens: the inside of the machine. The steps
+     (Vietnamese) and the drawing are both built by js/flow.js; every colour
+     and movement lives in css/flow.css. -->
+<div class="flow" id="flow" lang="vi" role="dialog" aria-modal="true" aria-labelledby="flowTitle" hidden>
   <div class="flow__backdrop" data-flow-close></div>
-
-  <button class="flow__close" type="button" data-flow-close aria-label="Close">&times;</button>
+  <button class="flow__close" type="button" data-flow-close aria-label="Đóng">&times;</button>
 
   <div class="flow__stage">
-    <header class="flow__head">
-      <h2 class="flow__title" id="flowTitle">Workflow<span class="flow__hint">
-        — power in one end, something finished out the other. Point at a part.</span></h2>
-    </header>
-
-    <div class="flow__board" id="flowBoard" aria-label="Workflow steps"></div>
+    <div class="flow__words">
+      <h2 class="flow__title" id="flowTitle">Workflow làm việc của mình</h2>
+      <p class="flow__lead">Giống như từng phần của một chiếc máy tính, mình phát triển và hoàn thiện các dự án của khách hàng sao cho phù hợp với yêu cầu của họ.</p>
+      <ol class="flow__steps" id="flowSteps"></ol>
+    </div>
+    <div class="flow__view" id="flowScene"></div>
   </div>
 </div>
 
