@@ -499,6 +499,51 @@ const KHOI_BOARD = {
   ]
 };
 
+// Sleek Hair House: its own bento (v4, image/brand/Sleek Hair House/bento-v4/).
+const SLEEK_BOARD = {
+  w: 1944, h: 8163,
+  tiles: [
+    [1, 0, 0, 1200, 860],
+    [2, 1224, 0, 720, 860],
+    [3, 0, 884, 1180, 760],
+    [4, 1204, 884, 740, 368],
+    [5, 1204, 1276, 740, 368],
+    [6, 0, 1668, 720, 560],
+    [7, 744, 1668, 1200, 560],
+    [8, 0, 2252, 468, 240],
+    [9, 492, 2252, 468, 240],
+    [10, 984, 2252, 468, 240],
+    [11, 1476, 2252, 468, 240],
+    [12, 0, 2516, 304, 520],
+    [13, 328, 2516, 304, 520],
+    [14, 656, 2516, 304, 520],
+    [15, 984, 2516, 304, 520],
+    [16, 1312, 2516, 304, 520],
+    [17, 1640, 2516, 304, 520],
+    [18, 0, 3060, 960, 600],
+    [19, 984, 3060, 960, 288],
+    [20, 984, 3372, 960, 288],
+    [21, 0, 3684, 1200, 480],
+    [22, 1224, 3684, 720, 480],
+    [23, 0, 4188, 468, 585],
+    [24, 492, 4188, 468, 585],
+    [25, 984, 4188, 468, 585],
+    [26, 1476, 4188, 468, 585],
+    [27, 0, 4797, 468, 585],
+    [28, 492, 4797, 468, 585],
+    [29, 984, 4797, 468, 585],
+    [30, 1476, 4797, 468, 585],
+    [31, 0, 5406, 1200, 675],
+    [32, 1224, 5406, 720, 675],
+    [33, 0, 6105, 632, 790],
+    [34, 656, 6105, 632, 790],
+    [35, 1312, 6105, 632, 790],
+    [36, 0, 6919, 1296, 700],
+    [37, 1320, 6919, 624, 700],
+    [38, 0, 7643, 1944, 520]
+  ]
+};
+
 // Dingli: its own bento (v4, image/brand/Dingli/bento-v4/).
 const DINGLI_BOARD = {
   w: 1944, h: 4564,
@@ -524,6 +569,88 @@ const DINGLI_BOARD = {
   ]
 };
 
+/* POSM & Event boards: every piece keeps its own ratio, rows and stacks are
+   solved to fill 1944 pt with 24 pt gutters. [shot, x, y, w, h]. */
+const POSM_FSEL_BOARD = {
+  w: 1944, h: 4659.5,
+  tiles: [
+    [1, 0.0, 0.0, 1324.2, 794.4],
+    [2, 1348.2, 0.0, 595.8, 794.4],
+    [3, 0.0, 818.4, 1944.0, 339.6],
+    [4, 0.0, 1182.0, 748.9, 374.4],
+    [5, 0.0, 1580.4, 748.9, 374.4],
+    [6, 772.9, 1182.0, 573.6, 772.9],
+    [7, 1370.4, 1182.0, 573.6, 772.9],
+    [8, 0.0, 1978.9, 1032.1, 613.6],
+    [9, 1056.1, 1978.9, 887.9, 613.6],
+    [10, 0.0, 2616.4, 340.7, 851.7],
+    [11, 364.7, 2616.4, 340.7, 851.7],
+    [12, 729.4, 2616.4, 551.8, 413.9],
+    [13, 729.4, 3054.3, 551.8, 413.9],
+    [14, 1305.2, 2616.4, 638.8, 851.7],
+    [15, 0.0, 3492.2, 626.7, 835.6],
+    [16, 650.7, 3492.2, 626.7, 835.6],
+    [17, 1301.4, 3492.2, 642.6, 263.1],
+    [18, 1301.4, 3779.3, 642.6, 260.9],
+    [19, 1301.4, 4064.2, 642.6, 263.5],
+    [20, 0.0, 4351.7, 750.2, 307.8],
+    [21, 774.2, 4351.7, 1169.8, 307.8]
+  ]
+};
+
+const LITE_BOARD = {
+  w: 1944, h: 3209.5,
+  tiles: [
+    [1, 0.0, 0.0, 1944.0, 1374.2],
+    [2, 0.0, 1398.2, 631.8, 893.5],
+    [3, 655.8, 1398.2, 632.0, 893.5],
+    [4, 1311.8, 1398.2, 632.2, 893.5],
+    [5, 0.0, 2315.7, 631.9, 893.8],
+    [6, 655.9, 2315.7, 631.9, 893.8],
+    [7, 1311.9, 2315.7, 632.1, 893.8]
+  ]
+};
+
+const BOOKLET_BOARD = {
+  w: 1944, h: 2480.8,
+  tiles: [
+    [1, 0.0, 0.0, 1305.2, 872.2],
+    [2, 1329.2, 0.0, 614.8, 872.2],
+    [3, 0.0, 896.2, 632.0, 896.6],
+    [4, 656.0, 896.2, 632.0, 896.6],
+    [5, 1312.0, 896.2, 632.0, 896.6],
+    [6, 0.0, 1816.8, 468.1, 664.0],
+    [7, 492.1, 1816.8, 467.8, 664.0],
+    [8, 983.9, 1816.8, 468.0, 664.0],
+    [9, 1476.0, 1816.8, 468.0, 664.0]
+  ]
+};
+
+const HANOI_BOARD = {
+  w: 1944, h: 4742.1,
+  tiles: [
+    [1, 0.0, 0.0, 1007.3, 895.6],
+    [2, 1031.3, 0.0, 912.7, 895.6],
+    [3, 0.0, 919.6, 673.6, 431.9],
+    [4, 697.6, 919.6, 537.8, 431.9],
+    [5, 1259.4, 919.6, 247.8, 431.9],
+    [6, 1531.2, 919.6, 412.8, 431.9],
+    [7, 0.0, 1375.4, 1160.4, 464.2],
+    [8, 1184.4, 1375.4, 759.6, 464.2],
+    [9, 0.0, 1863.6, 1119.2, 664.5],
+    [10, 0.0, 2552.2, 1119.2, 692.5],
+    [11, 1143.2, 1863.6, 800.8, 579.6],
+    [12, 1143.2, 2467.2, 800.8, 777.5],
+    [13, 0.0, 3268.7, 889.9, 483.9],
+    [14, 913.9, 3268.7, 1030.1, 483.9],
+    [15, 0.0, 3776.6, 1296.9, 632.2],
+    [16, 1320.9, 3776.6, 623.1, 311.5],
+    [17, 1320.9, 4112.1, 623.1, 296.7],
+    [18, 0.0, 4432.8, 899.7, 309.3],
+    [19, 923.7, 4432.8, 1020.3, 309.3]
+  ]
+};
+
 const WORK = [
   {
     key: 'branding',
@@ -538,12 +665,12 @@ const WORK = [
     // the one place different projects are allowed to feel different,
     // because an identity system is not a repeatable ad unit.
     projects: [
-      { name: 'Percept', slug: 'percept', shots: 20, ext: 'jpg', frame: 'bento', desc: '',
+      { name: 'Percept', slug: 'percept', shots: 20, ext: 'jpg', frame: 'bento', desc: 'One name for three practices: credit, marketing and engineering. The identity stays black and white and led by type, built around one line: most people look, some people see.',
         board: PERCEPT_BOARD },
 
-      { name: 'Asterox',       slug: 'asterox',        shots: 22, ext: 'jpg', frame: 'bento', board: ASTEROX_BOARD,  desc: '' },
+      { name: 'Asterox',       slug: 'asterox',        shots: 22, ext: 'jpg', frame: 'bento', board: ASTEROX_BOARD,  desc: 'A finance app for saving, coins and stocks. The mark joins a star, the letter A and an orbit, and that orbit carries through the product cards, app icons and screens.' },
 
-      { name: 'Material Band', slug: 'matterial-band', shots: 32, ext: 'jpg', frame: 'bento', board: MATERIAL_BOARD, desc: '' },
+      { name: 'Material Band', slug: 'matterial-band', shots: 32, ext: 'jpg', frame: 'bento', board: MATERIAL_BOARD, desc: 'A music identity where a spark, a note and an M share one stroke. Royal Blue and Signal Orange gradients take it from record sleeves to posters, merch and the stage.' },
 
       { name: 'FSEL', slug: 'fsel', shots: 46, ext: 'jpg', frame: 'bento', board: FSEL_BOARD,
         meta: [
@@ -552,7 +679,7 @@ const WORK = [
           { label: 'Type',     value: 'Brand identity' }
         ],
         tools: ['figma', 'illustrator'],
-        desc: 'An English centre that fits in a pocket — course, tutor and mock test, all inside the app. The mark had to hold at icon size first and stretch to a launch backdrop second, which is the opposite of the order these usually get drawn in.' },
+        time: { from: '2024', to: '2024' }, desc: 'An English centre that fits in a pocket — course, tutor and mock test, all inside the app. The mark had to hold at icon size first and stretch to a launch backdrop second, which is the opposite of the order these usually get drawn in.' },
 
       { name: 'FSEL Japan', slug: 'fsel-japan', shots: 42, ext: 'jpg', frame: 'bento', board: FSELJP_BOARD,
         meta: [
@@ -561,7 +688,7 @@ const WORK = [
           { label: 'Type',     value: 'Brand adaptation' }
         ],
         tools: ['figma', 'illustrator'],
-        desc: 'The same school, aimed at Japan. Most of the system carried over intact; what changed was density — Japanese layouts hold more per centimetre before they read as crowded, so the grid tightened and the mark got more air.' },
+        time: { from: '2024', to: '2024' }, desc: 'The visual guideline for FSEL’s Japanese and Korean lessons: lecture slides, interface and learning elements. Japanese minimalism, kept in FSEL’s young, modern tone.' },
 
       { name: 'Gốm và mình', slug: 'gom-va-minh', shots: 24, ext: 'jpg', frame: 'bento', board: GOM_BOARD,
         meta: [
@@ -570,26 +697,27 @@ const WORK = [
           { label: 'Type',     value: 'Brand identity' }
         ],
         tools: ['illustrator', 'photoshop'],
-        desc: 'A ceramics studio where nothing leaves the kiln twice the same. The system leaves room for that: type stays fixed, everything around it stays loose, so an uneven rim reads as the point and not as a defect.' },
+        time: { from: '2023', to: '2023' }, desc: 'An identity drawn from Vietnamese pottery. Soft, rounded shapes and earthy reds keep the warmth of clay, set in a clean, modern layout that lets the ceramics speak.' },
 
-      { name: 'Dingli',        slug: 'dingli',         shots: 18, ext: 'jpg', frame: 'bento', board: DINGLI_BOARD,    desc: '' },
+      { name: 'Dingli',        slug: 'dingli',         shots: 18, ext: 'jpg', frame: 'bento', board: DINGLI_BOARD,    time: { from: '2023', to: '2023' }, desc: 'A logo for a metal manufacturer. Solid geometry and an orbiting stroke stand for strength and precision, kept simple enough to work on machinery and packaging.' },
 
-      { name: 'Broker by Trade (BBT)', slug: 'broker-by-trade', shots: 27, ext: 'jpg', frame: 'bento', board: BBT_BOARD, desc: '' },
+      { name: 'Broker by Trade (BBT)', slug: 'broker-by-trade', shots: 27, ext: 'jpg', frame: 'bento', board: BBT_BOARD, desc: 'A knowledge channel hosted by an Australian finance broker, explaining how brokers, lenders and markets really work. Navy and gold set a calm, open tone, with no hype.' },
 
-      { name: 'Alpha Media',   slug: 'alpha-media',    shots: 34, ext: 'jpg', frame: 'bento', board: ALPHA_BOARD, desc: '' },
+      { name: 'Alpha Media',   slug: 'alpha-media',    shots: 34, ext: 'jpg', frame: 'bento', board: ALPHA_BOARD, desc: 'A marketing and event agency for nail and spa salons in the US and Canada. Sunflower yellow on ink black, with one system across social posts, events and video.' },
+      { name: 'Sleek Hair House', slug: 'sleek-hair-house', shots: 38, ext: 'jpg', frame: 'bento', board: SLEEK_BOARD, desc: '' },
 
-      { name: 'Parro.mood19',  slug: 'parro-mood19',   shots: 31, ext: 'jpg', frame: 'bento', board: PARRO_BOARD, desc: '' },
+      { name: 'Parro.mood19',  slug: 'parro-mood19',   shots: 31, ext: 'jpg', frame: 'bento', board: PARRO_BOARD, desc: 'My own Instagram channel, where a hand-drawn parrot tells the moods of a designer’s life. Loud blue and yellow, stickers, and jokes told the way friends text.' },
 
-      { name: 'PL shopet',     slug: 'pl-shopet',      shots: 25, ext: 'jpg', frame: 'bento', board: PLSHOPET_BOARD,    desc: '' },
+      { name: 'PL shopet',     slug: 'pl-shopet',      shots: 25, ext: 'jpg', frame: 'bento', board: PLSHOPET_BOARD,    time: { from: '2023', to: '2023' }, desc: 'A personal project for a pet care shop. The logo hides a dog and a cat inside the letters P and L, with lavender and yellow for kindness and warmth.' },
 
       { name: 'Khoi', slug: 'khoi', shots: 27, ext: 'jpg', frame: 'bento', board: KHOI_BOARD,
         meta: [
           { label: 'Year',     value: '2023' },
-          { label: 'Industry', value: 'Personal brand' },
-          { label: 'Type',     value: 'Wordmark' }
+          { label: 'Industry', value: 'Restaurant' },
+          { label: 'Type',     value: 'Brand identity' }
         ],
         tools: ['illustrator'],
-        desc: 'A personal mark for a founder who did not want to look like a company. One glyph, drawn once, used at three sizes and never redrawn — the restraint is the identity.' }
+        time: { from: '2023', to: '2023' }, desc: 'A Vietnamese restaurant whose name means smoke. The logo follows the brush strokes of calligraphy, with gold and deep brown carried onto menus, signage and uniforms.' }
     ]
   },
   {
@@ -619,12 +747,12 @@ const WORK = [
                  { label: 'Type', value: 'Brand identity' } ],
         tools: ['photoshop', 'illustrator'],
         desc:  'A rice-cracker brand built around a cat mascot shaped like the cracker itself — playful enough for Gen Z, Japanese enough to feel authentic.' },
-      { name: 'Koolkutela', slug: 'kkla', shots: 1, file: 'assets/work/visual/kkla/1.jpg',
+      { name: 'Koolkutela', slug: 'kkla', shots: 1, file: 'assets/work/visual/kkla/1.webp',
         time:  { from: '2023-01', to: '2023-04' },
         meta:  [ { label: 'Role', value: 'Visual designer' }, { label: 'Type', value: 'Campaign visuals' } ],
         tools: ['photoshop', 'illustrator'],
         desc:  'Demo description — two short sentences about what the brief was and what you made. Replace with the real story of this project.' },
-      { name: 'QCC Mastery Agency', slug: 'qcc-mastery-agency', shots: 1, file: DEMO_LANDING[2],
+      { name: 'QCC Mastery Agency', slug: 'qcc-mastery-agency', shots: 1, file: 'assets/work/visual/qcc-mastery-agency/1.jpg',
         time:  { from: '2023-05', to: '2023-07' },
         meta:  [ { label: 'Role', value: 'Visual designer' }, { label: 'Type', value: 'Social campaign' } ],
         tools: ['photoshop', 'figma'],
@@ -634,12 +762,12 @@ const WORK = [
         meta:  [ { label: 'Role', value: 'Visual designer' }, { label: 'Type', value: 'Key visual' } ],
         tools: ['photoshop'],
         desc:  'Demo description — two short sentences about what the brief was and what you made. Replace with the real story of this project.' },
-      { name: 'Funwise', slug: 'funwise', shots: 1, file: DEMO_LANDING[0],
+      { name: 'Fundwise', slug: 'funwise', shots: 1, file: DEMO_LANDING[0],
         time:  { from: '2023-08', to: '2023-11' },
         meta:  [ { label: 'Role', value: 'Visual designer' }, { label: 'Type', value: 'Key visual' } ],
         tools: ['photoshop'],
         desc:  'Demo description — two short sentences about what the brief was and what you made. Replace with the real story of this project.' },
-      { name: 'First Support', slug: 'first-support', shots: 1, file: 'assets/work/visual/first-support/1.jpg',
+      { name: 'First Support Australia', slug: 'first-support', shots: 1, file: 'assets/work/visual/first-support/1.webp',
         time:  { from: '2024-01', to: '2024-02' },
         meta:  [ { label: 'Role', value: 'Visual designer' }, { label: 'Type', value: 'Social campaign' } ],
         tools: ['figma', 'photoshop'],
@@ -652,14 +780,14 @@ const WORK = [
         meta:  [ { label: 'Role', value: 'Visual designer' }, { label: 'Type', value: 'Product visuals' } ],
         tools: ['photoshop', 'illustrator'],
         desc:  'Demo description — two short sentences about what the brief was and what you made. Replace with the real story of this project.' },
-      { name: 'Vnexpress', slug: 'vnexpress', shots: 1, file: 'assets/work/visual/vnexpress/1.jpg',
+      { name: 'Vnexpress', slug: 'vnexpress', shots: 1, file: 'assets/work/visual/vnexpress/1.webp',
         time:  { from: '2023-01', to: '2026-12' },
         meta:  [ { label: 'Role', value: 'Infographic & visual designer (contributor)' }, { label: 'Type', value: 'Infographic' } ],
         tools: ['illustrator', 'photoshop'],
         links: [ { label: 'View on VnExpress', url: 'https://vnexpress.net/tinh-nang-vu-khi-then-chot-tung-giup-ukraine-doi-pho-uav-nga-4897586.html' },
                  { label: 'View in Figma', url: 'https://www.figma.com/proto/1ahOeCTgmp4tW4bVSNajZn/Infographic-VNExpress?node-id=1-2&p=f&t=7id2fxAHaa5v90tu-0&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1' } ],
         desc:  'Infographic articles for VnExpress, one of Vietnam\u2019s leading online newspapers. Statistical content turned into concise, readable layouts that keep editorial accuracy and a clear visual hierarchy.' },
-      { name: 'Gốm và mình', slug: 'gom-va-minh', shots: 1, file: 'assets/work/visual/gom-va-minh/1.jpg',
+      { name: 'Gốm và mình', slug: 'gom-va-minh', shots: 1, file: 'assets/work/visual/gom-va-minh/1.webp',
         time:  { from: '2024-06', to: '2024-08' },
         meta:  [ { label: 'Role', value: 'Visual designer' }, { label: 'Type', value: 'Brand visuals' } ],
         tools: ['illustrator', 'photoshop'],
@@ -684,11 +812,15 @@ const WORK = [
         meta:  [ { label: 'Role', value: 'Visual designer' }, { label: 'Type', value: 'Product visuals' } ],
         tools: ['figma', 'photoshop'],
         desc:  'Demo description — two short sentences about what the brief was and what you made. Replace with the real story of this project.' },
-      { name: 'Lumi Sport', slug: 'lumi', shots: 1, file: 'assets/work/visual/lumi/1.jpg',
+      { name: 'Lumi Sport', slug: 'lumi', shots: 1, file: 'assets/work/visual/lumi/1.webp',
         time:  { from: '2025-06', to: '2025-09' },
         meta:  [ { label: 'Role', value: 'Visual designer' }, { label: 'Type', value: 'Campaign visuals' } ],
         tools: ['photoshop', 'illustrator'],
-        desc:  'Demo description — two short sentences about what the brief was and what you made. Replace with the real story of this project.' }
+        desc:  'Demo description — two short sentences about what the brief was and what you made. Replace with the real story of this project.' },
+      // Waiting for artwork: an empty pane (see `bare` above) until each gets
+      // `shots: 1` and its `file`. Alpha Media also has a Branding board.
+      { name: 'Sleek Hair House', slug: 'sleek-hair-house', desc: '' },
+      { name: 'Alpha Media', slug: 'alpha-media', desc: '' }
     ]
   },
   {
@@ -776,27 +908,25 @@ const WORK = [
     key: 'posm',
     title: 'POSM & Event',
     blurb: 'Things that get printed, built, and stood next to.',
-    // Same presentation as Visual Design: one tall composite per project,
-    // facts and links under the name in the list. From the old portfolio.
-    layout: 'landing',
+    // Same presentation as Branding: a bento board per project (one piece
+    // per tile), facts and links under the name in the list.
+    infoInList: true,
     bare: true,
     projects: [
-      { name: 'FSEL Launching event', slug: 'fsel-launching', shots: 1, file: 'assets/work/posm/fsel-launching/1.jpg',
+      { name: 'FSEL Launching event', slug: 'fsel-launching', shots: 21, frame: 'bento', board: POSM_FSEL_BOARD,
         time:  { from: '2024', to: '2024' },
         desc:  'The launch of FSEL’s online language-learning platform. One key visual carried across stage backdrops, print, standees, vouchers, digital banners and motion.' },
-      { name: 'LITE Megazine', slug: 'lite-megazine', shots: 1, file: 'assets/work/posm/lite-megazine/1.jpg',
+      { name: 'LITE Megazine', slug: 'lite-megazine', shots: 7, frame: 'bento', board: LITE_BOARD,
         time:  { from: '2022', to: '2022' },
         links: [ { label: 'Read the flipbook', url: 'https://online.fliphtml5.com/elsbm/joqe/' } ],
         desc:  'A magazine on breakthrough technology in education, renewable energy and space. Visual direction, editorial layout and guidelines for print and digital.' },
-      { name: 'FSA Booklet', slug: 'fsa-booklet', shots: 1, file: 'assets/work/posm/fsa-booklet/1.jpg',
+      { name: 'FSA Booklet', slug: 'fsa-booklet', shots: 9, frame: 'bento', board: BOOKLET_BOARD,
         time:  { from: '2024', to: '2024' },
         links: [ { label: 'Read the flipbook', url: 'https://online.fliphtml5.com/woskr/eprl/#p=1' } ],
         desc:  'A client guide to First Support Australia’s services, redesigned to follow the brand guidelines with a clearer structure, type and hierarchy.' },
       // No artwork yet: `bare` keeps it out of the list until a file lands.
       { name: 'Apogee profile', slug: 'apogee-profile', desc: '' },
-      { name: 'Chuyện cũ Hà Nội', slug: 'chuyen-cu-ha-noi', shots: 1, file: 'assets/work/posm/chuyen-cu-ha-noi/1.jpg',
-        parts: ['assets/work/posm/chuyen-cu-ha-noi/1.jpg', 'assets/work/posm/chuyen-cu-ha-noi/2.jpg', 'assets/work/posm/chuyen-cu-ha-noi/3.jpg'],
-        plain: true,
+      { name: 'Chuyện cũ Hà Nội', slug: 'chuyen-cu-ha-noi', shots: 19, frame: 'bento', board: HANOI_BOARD,
         time:  { from: '2023', to: '2023' },
         desc:  'The Old Stories of Hanoi, an e-magazine about little-known corners of the city, past and present. Warm tones, classic type and gentle textures for a nostalgic read.' }
     ]

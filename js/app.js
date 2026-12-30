@@ -102,7 +102,7 @@ const ITEMS = [
         field: 'Credit, marketing & engineering · Australia',
         about: 'One name for three practices: credit, marketing and engineering professionals working to an international standard.' },
       { when: 'Sep 2025 – now', role: 'Freelance Graphic Designer & Editor', org: 'QCC Mastery Hub', span: '1 yr 4 mos',
-        type: 'Freelance', place: 'Ho Chi Minh City · Remote', img: 'assets/work/experience/qcc.webp', fit: 'width', bg: '#837ef6',
+        type: 'Freelance', place: 'Ho Chi Minh City · Remote', img: 'assets/work/experience/qcc.webp', fit: 'width', bg: '#827ef6',
         field: 'Branding & social media agency',
         about: 'Builds positioning and high-performing social channels for personal brands, startups and SMEs.' },
       { when: 'Jun – Aug 2025', role: 'Freelance Graphic Designer', org: 'VnExpress.net', span: '3 mos',

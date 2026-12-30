@@ -352,3 +352,113 @@
       rgba(255,247,216,0)   50%,
       rgba(28,22,10,.34)   100%);
 }
+
+/* ------------------------------------------------------------
+   CRT glitch: driven by js/crt-glitch.js
+   ------------------------------------------------------------
+   For a fraction of a second the picture tears. The tears are
+   short-lived copies of the desktop, each clipped to one
+   horizontal band and pushed sideways; the real desktop below
+   never changes, so clicks keep landing where they should.
+   ------------------------------------------------------------ */
+
+.mini__tears{
+  position: absolute;
+  inset: 0;
+  z-index: 998;              /* over the windows, under the scanlines */
+  overflow: hidden;
+  pointer-events: none;
+}
+.mini__tears .mini__desk{ pointer-events: none; }
+
+/* A faint double of the whole picture, bleached to one icy blue-white
+   (hue-rotate alone turned the blue sky red). */
+.mini__tears .is-ghost{
+  opacity: .22;
+  mix-blend-mode: lighten;
+  filter: grayscale(1) sepia(1) hue-rotate(155deg) saturate(1.5) brightness(1.15);
+}
+
+/* The bright bar that rolls down a tube losing its vertical hold. */
+.mini__roll{
+  position: absolute;
+  left: 0; right: 0; top: 0;
+  height: 26%;
+  background: linear-gradient(rgba(214,232,255,0), rgba(214,232,255,.16) 78%, rgba(255,255,255,.3) 97%, rgba(255,255,255,0));
+}
+
+/* ------------------------------------------------------------
+   CRT idle: what the tube does between glitches
+   ------------------------------------------------------------
+   Three quiet layers that never stop: a soft hum bar drifting
+   down the glass, scanlines crawling, and a faint uneven flicker.
+   Only transform and opacity move, so it costs next to nothing.
+   >>> EDIT ME: --hum (bar), --lines (scanlines), --flick (flicker),
+       0 turns a layer off.
+   ------------------------------------------------------------ */
+
+.mini__idle{
+  --hum: .75;
+  --lines: .8;
+  --flick: 1;
+  position: absolute;
+  inset: 0;
+  z-index: 1000;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Up close there is text to read, so the lines step back. */
+.is-zoomed .mini__idle{ --lines: .45; --hum: .6; }
+
+/* Hum bar: a lighter band with a darker trailing edge. */
+.mini__idle::before{
+  content: '';
+  position: absolute;
+  left: 0; right: 0; top: 0;
+  height: 34%;
+  opacity: var(--hum);
+  background: linear-gradient(
+    rgba(8,12,24,0) 0%, rgba(8,12,24,.2) 30%, rgba(8,12,24,0) 48%,
+    rgba(225,238,255,.2) 78%, rgba(225,238,255,0) 100%);
+  animation: crtHum 6.5s linear infinite;
+}
+@keyframes crtHum{ from{ transform: translateY(-100%); } to{ transform: translateY(295%); } }
+
+/* Scanlines wide enough to survive the view from across the desk.
+   The layer slides by exactly one period (12px), so the loop is seamless. */
+.mini__idle::after{
+  content: '';
+  position: absolute;
+  left: 0; right: 0; top: -12px; bottom: 0;
+  opacity: var(--lines);
+  background: repeating-linear-gradient(rgba(6,10,20,.17) 0 4px, rgba(6,10,20,0) 6px 10px, rgba(6,10,20,.17) 12px);
+  animation: crtCrawl 1.1s linear infinite;
+}
+@keyframes crtCrawl{ to{ transform: translateY(12px); } }
+
+/* Flicker: small, slow and uneven. Kept far below anything like a strobe. */
+.mini__idle i{
+  position: absolute;
+  inset: 0;
+  background: rgba(214,230,255, calc(.09 * var(--flick)));
+  animation: crtFlick 3.7s ease-in-out infinite;
+}
+@keyframes crtFlick{
+  0%, 100%{ opacity: .25; } 14%{ opacity: .8; } 23%{ opacity: .35; }
+  41%{ opacity: 1; } 58%{ opacity: .2; } 66%{ opacity: .7; } 83%{ opacity: .1; }
+}
+
+/* Nobody can see the monitor behind an open shelf or the Workflow page. */
+body:has(#work:not([hidden])) .mini__idle,
+body:has(#work:not([hidden])) .mini__idle *,
+body:has(#work:not([hidden])) .mini__idle::before,
+body:has(#work:not([hidden])) .mini__idle::after,
+body:has(#flow:not([hidden])) .mini__idle *,
+body:has(#flow:not([hidden])) .mini__idle::before,
+body:has(#flow:not([hidden])) .mini__idle::after{ animation-play-state: paused; }
+
+@media (prefers-reduced-motion: reduce){
+  .mini__idle::before{ display: none; }
+  .mini__idle::after, .mini__idle i{ animation: none; }
+}
